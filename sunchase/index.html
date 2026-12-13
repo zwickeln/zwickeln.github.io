@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- "Get SunChase" page: https://zwickeln.github.io/sunchase/
+     For Instagram's link sticker. Instagram's built-in browser often can't open
+     play.google.com links, so the button uses an Android "intent:" link that opens
+     the Play Store app directly, with the normal web link as a fallback. -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get SunChase: Catch Every Sunset</title>
+<meta name="description" content="SunChase scores every sunset from 0 to 10, so you know when to grab your camera. Free on Google Play.">
+<meta property="og:title" content="SunChase: Catch Every Sunset">
+<meta property="og:description" content="Know how beautiful tonight's sunset will be. Free on Google Play.">
+<meta property="og:image" content="https://zwickeln.github.io/sunchase/icon.png">
+<link rel="icon" href="icon.png">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { min-height: 100vh; font-family: system-ui, "Segoe UI", Roboto, sans-serif; color: #FFF6EC;
+         background: linear-gradient(180deg, #FF6F61 0%, #FF9A6A 28%, #FFC371 45%, #4C79BA 45.1%, #264E96 70%, #0B1A3F 100%);
+         display: flex; flex-direction: column; align-items: center; text-align: center; padding: 48px 24px 32px; }
+  img { width: 132px; height: 132px; border-radius: 50%; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
+  h1 { font-size: 44px; font-weight: 900; margin-top: 18px; text-shadow: 0 2px 12px rgba(140,40,30,.35); }
+  .tag { font-size: 19px; font-weight: 700; color: #5A1F2E; margin-top: 4px; }
+  .box { margin-top: 56px; max-width: 420px; width: 100%; }
+  p { font-size: 18px; line-height: 1.45; opacity: .92; }
+  .btn { display: block; margin: 28px auto 0; background: #FFC371; color: #4A1F2A; font-size: 22px; font-weight: 900;
+         text-decoration: none; padding: 20px 24px; border-radius: 60px; box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+  .small { font-size: 14px; opacity: .7; margin-top: 18px; }
+  .small a { color: #FFE08A; }
+  #ios { display: none; margin-top: 24px; background: rgba(0,8,20,.3); border: 1px solid rgba(255,255,255,.18);
+         border-radius: 20px; padding: 16px; font-size: 16px; }
+  footer { margin-top: auto; padding-top: 40px; font-size: 13px; opacity: .5; }
+</style>
+</head><body>
+  <img src="icon.png" alt="SunChase icon">
+  <h1>SunChase</h1>
+  <div class="tag">Catch every sunset</div>
+
+  <div class="box">
+    <p>SunChase scores every sunset from 0 to 10, so you know when to grab your camera.</p>
+    <a class="btn" id="get" href="https://play.google.com/store/apps/details?id=com.zwick.sunsetscore">Get it on Google Play</a>
+    <div id="ios">SunChase is Android-only for now. Send this page to a friend with an Android phone!</div>
+    <div class="small">Button not working? <a href="https://play.google.com/store/apps/details?id=com.zwick.sunsetscore" target="_blank" rel="noopener">Open the Google Play page</a></div>
+  </div>
+
+  <footer>N.Z. Apps</footer>
+
+<script>
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) {
+    // Opens the Play Store app straight away, even inside Instagram's browser.
+    document.getElementById('get').href =
+      'intent://details?id=com.zwick.sunsetscore#Intent;scheme=market;package=com.android.vending;' +
+      'S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.zwick.sunsetscore;end';
+  } else if (/iPhone|iPad|iPod/i.test(ua)) {
+    document.getElementById('ios').style.display = 'block';
+  }
+</script>
+</body></html>
