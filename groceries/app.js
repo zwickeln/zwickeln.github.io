@@ -144,7 +144,7 @@ function viewList() {
   if (emailBtn) emailBtn.onclick = () => {
     if (data.email) return emailList();
     toast('add your email in Settings first');
-    location.hash = '#/settings';
+    location.hash = '#/settings/email';
   };
   const clearBtn = document.getElementById('clearBtn');
   if (clearBtn) clearBtn.onclick = () => {
@@ -341,45 +341,78 @@ function viewSpots() {
   };
 }
 
-// ---------- settings: email + NFC stickers, set up once ----------
-function viewSettings() {
-  const canWriteNfc = 'NDEFReader' in window;
+// ---------- settings: a small menu, then one page each for email and NFC ----------
+const CHEVRON = '<svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+const NFC_ICON = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8.5a6 6 0 0 1 0 7M9.5 6a10 10 0 0 1 0 12M13 4a13 13 0 0 1 0 16"/><circle cx="3.5" cy="12" r="1.2" fill="currentColor"/></svg>';
+
+function settingsPage(title, inner) {
+  $app.innerHTML = `
+    <a class="back" href="#/settings">‹ Settings</a>
+    <div class="paper settings">
+      <span class="pin"></span>
+      <h1>${title}</h1>
+      ${inner}
+    </div>`;
+}
+
+function viewSettings(page) {
+  if (page === 'email') return viewSettingsEmail();
+  if (page === 'nfc') return viewSettingsNfc();
+  const n = data.spots.length;
   $app.innerHTML = `
     <div class="paper settings">
       <span class="pin"></span>
       <h1>Settings</h1>
-
-      <h3>Email</h3>
-      <p class="note-text">Where “Email me” sends your list. Saved only on this phone.</p>
-      <form class="edit-row" id="emailForm">
-        <label class="sr" for="emailIn">Email address</label>
-        <input id="emailIn" class="field" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(data.email || '')}">
-        <button class="btn" type="submit">Save</button>
-      </form>
-
-      <h3>NFC stickers</h3>
-      <p class="note-text">${canWriteNfc
-        ? 'Tap “Write”, then hold a sticker to the back of your phone. Tapping that sticker later opens its spot.'
-        : 'Writing stickers works in the app on your Android phone. Here you can copy each sticker’s link.'}</p>
-      <ul class="nfc-rows">
-        ${data.spots.map(s => `<li>
-          <span class="dot" style="background:${noteColor(s).pin}"></span>
-          <span class="nfc-name">${esc(s.name)}</span>
-          ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write</button>` : ''}
-          <button class="btn small light" data-copy="${s.id}" aria-label="Copy link for ${esc(s.name)}">Copy link</button>
-        </li>`).join('')}
+      <ul class="menu">
+        <li><a href="#/settings/email">
+          <span class="menu-icon">${MAIL_ICON}</span>
+          <span class="menu-text"><b>Enter email</b><small>${data.email ? esc(data.email) : 'Not set yet'}</small></span>
+          ${CHEVRON}
+        </a></li>
+        <li><a href="#/settings/nfc">
+          <span class="menu-icon">${NFC_ICON}</span>
+          <span class="menu-text"><b>NFC stickers</b><small>${n} spot${n === 1 ? '' : 's'} to write</small></span>
+          ${CHEVRON}
+        </a></li>
       </ul>
-    </div>
-  `;
+    </div>`;
+}
 
+function viewSettingsEmail() {
+  settingsPage('Email', `
+    <p class="note-text">Where “Email me” sends your list. Saved only on this phone.</p>
+    <form class="edit-row" id="emailForm">
+      <label class="sr" for="emailIn">Email address</label>
+      <input id="emailIn" class="field" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(data.email || '')}">
+      <button class="btn" type="submit">Save</button>
+    </form>`);
+  const input = document.getElementById('emailIn');
+  if (!data.email) input.focus();
   document.getElementById('emailForm').onsubmit = e => {
     e.preventDefault();
-    const v = document.getElementById('emailIn').value.trim();
+    const v = input.value.trim();
     if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('that email looks wrong'); return; }
     data.email = v; save();
     toast(v ? '✓ email saved' : 'email removed');
-    document.getElementById('emailIn').blur();
+    input.blur();
+    location.hash = '#/settings';
   };
+}
+
+function viewSettingsNfc() {
+  const canWriteNfc = 'NDEFReader' in window;
+  settingsPage('NFC stickers', `
+    <p class="note-text">${canWriteNfc
+      ? 'Tap “Write”, then hold a sticker to the back of your phone. Tapping that sticker later opens its spot.'
+      : 'Writing stickers works in the app on your Android phone. Here you can copy each sticker’s link.'}</p>
+    <ul class="nfc-rows">
+      ${data.spots.map(s => `<li>
+        <span class="dot" style="background:${noteColor(s).pin}"></span>
+        <span class="nfc-name">${esc(s.name)}</span>
+        ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write</button>` : ''}
+        <button class="btn small light" data-copy="${s.id}" aria-label="Copy link for ${esc(s.name)}">Copy</button>
+      </li>`).join('')}
+    </ul>`);
   $app.querySelectorAll('[data-copy]').forEach(b => {
     b.onclick = async () => {
       try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('link copied'); }
@@ -438,7 +471,7 @@ function render() {
   let nav = 'list';
   if (parts[0] === 'spot' && parts[1]) { viewSpot(decodeURIComponent(parts[1]), parts[2] === 'edit'); nav = ''; }
   else if (parts[0] === 'spots') { viewSpots(); nav = 'spots'; }
-  else if (parts[0] === 'settings') { viewSettings(); nav = 'settings'; }
+  else if (parts[0] === 'settings') { viewSettings(parts[1]); nav = 'settings'; }
   else viewList();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
 }

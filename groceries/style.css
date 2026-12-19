@@ -51,8 +51,20 @@ a.spot-card:active { transform: scale(.97) rotate(0deg); }
 .paper.settings .note-text { margin: 0 0 12px; }
 .paper.settings .edit-row { margin: 0; }
 .paper.settings .field { font-family: inherit; font-size: 17px; border: 1px solid var(--line); box-shadow: none; }
+.menu { list-style: none; margin: 8px 0 0; padding: 0; }
+.menu li { border-bottom: 1px solid var(--line); }
+.menu a { display: flex; align-items: center; gap: 14px; min-height: 76px; color: var(--ink); text-decoration: none; }
+.menu a:active { background: rgba(0,0,0,.04); }
+.menu-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--door); display: flex; align-items: center; justify-content: center; flex: none; }
+.menu-icon svg { margin: 0; }
+.menu-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.menu-text b { font-family: var(--hand); font-size: 30px; line-height: 1.1; }
+.menu-text small { font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chev { flex: none; color: var(--muted); }
+.back { display: inline-block; margin: 6px 0 4px; padding: 8px 4px; color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; }
 .nfc-rows { list-style: none; margin: 0; padding: 0; }
 .nfc-rows li { display: flex; align-items: center; gap: 8px; min-height: 58px; border-bottom: 1px solid var(--line); }
+.nfc-rows .btn { white-space: nowrap; }
 .nfc-rows .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .nfc-name { flex: 1; font-family: var(--hand); font-size: 28px; font-weight: 700; }
 .btn.light.danger-text { color: var(--red); }
