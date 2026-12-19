@@ -110,11 +110,11 @@ function viewList() {
       </ul>
       ${done.length ? `<button class="tear" id="tear">✂ tear off ${done.length} bought item${done.length > 1 ? 's' : ''}</button>` : ''}
     </div>
-    ${open.length ? `<div class="send-row">
-      <button class="btn light" id="emailBtn">${MAIL_ICON}Email me</button>
-      ${navigator.share ? `<button class="btn light" id="shareBtn">${SHARE_ICON}Share</button>` : ''}
-    </div>
-    ${data.email ? `<p class="send-to">sends to ${esc(data.email)} · <button id="changeEmail">change</button></p>` : ''}` : ''}
+    ${open.length || done.length ? `<div class="send-row">
+      ${open.length ? `<button class="btn light" id="emailBtn">${MAIL_ICON}Email me</button>` : ''}
+      ${open.length && navigator.share ? `<button class="btn light icon-only" id="shareBtn" aria-label="Share the list">${SHARE_ICON}</button>` : ''}
+      <button class="btn light danger-text" id="clearBtn">${TRASH_ICON}Clear list</button>
+    </div>` : ''}
     ${bottomBar('write an item…', '<button class="btn" type="submit">Add</button>', 'addForm')}
   `;
 
@@ -141,9 +141,21 @@ function viewList() {
   if (tear) tear.onclick = () => { data.list = data.list.filter(i => !i.done); save(); render(); toast('torn off ✂'); };
 
   const emailBtn = document.getElementById('emailBtn');
-  if (emailBtn) emailBtn.onclick = () => data.email ? emailList() : askEmail(() => { render(); emailList(); });
-  const change = document.getElementById('changeEmail');
-  if (change) change.onclick = () => askEmail(render);
+  if (emailBtn) emailBtn.onclick = () => {
+    if (data.email) return emailList();
+    toast('add your email in Settings first');
+    location.hash = '#/settings';
+  };
+  const clearBtn = document.getElementById('clearBtn');
+  if (clearBtn) clearBtn.onclick = () => {
+    const n = data.list.length;
+    confirmSheet({
+      title: 'Clear the list?',
+      message: `This removes all ${n} item${n > 1 ? 's' : ''} from your shopping list. You can’t undo it.`,
+      ok: 'Yes, clear it',
+      onOk: () => { data.list = []; save(); render(); toast('list cleared'); },
+    });
+  };
   const shareBtn = document.getElementById('shareBtn');
   if (shareBtn) shareBtn.onclick = () => navigator.share({ title: 'Shopping list', text: listText() }).catch(() => {});
 }
@@ -168,31 +180,26 @@ function emailList() {
   location.href = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(listText())}`;
 }
 
-// The address is saved only on this phone, never in the app's public files.
-function askEmail(then) {
+const TRASH_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+
+// A "are you sure?" box in the sticky-note style.
+function confirmSheet({ title, message, ok, onOk }) {
   const ov = document.createElement('div');
   ov.className = 'overlay';
-  ov.innerHTML = `<form class="sheet">
-      <h1>Email me the list</h1>
-      <p class="msg">Which address should the list go to? It’s saved only on this phone.</p>
-      <label class="sr" for="emailIn">Email address</label>
-      <input id="emailIn" class="field" type="email" inputmode="email" autocomplete="email" required
-        placeholder="you@example.com" value="${esc(data.email || '')}" style="width:100%;font-family:inherit;font-size:18px;margin-bottom:16px">
+  ov.innerHTML = `<div class="sheet" role="alertdialog" aria-labelledby="cs-t" aria-describedby="cs-m">
+      <h1 id="cs-t">${esc(title)}</h1>
+      <p class="msg" id="cs-m">${esc(message)}</p>
       <div class="actions" style="justify-content:center">
-        <button class="btn light" type="button" data-close>Cancel</button>
-        <button class="btn" type="submit">Save</button>
+        <button class="btn light" data-no>Cancel</button>
+        <button class="btn danger-fill" data-yes>${esc(ok)}</button>
       </div>
-    </form>`;
+    </div>`;
   document.body.appendChild(ov);
-  const input = ov.querySelector('#emailIn');
-  input.focus();
-  ov.querySelector('[data-close]').onclick = () => ov.remove();
-  ov.querySelector('form').onsubmit = e => {
-    e.preventDefault();
-    const v = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('that email looks wrong'); return; }
-    data.email = v; save(); ov.remove(); then();
-  };
+  const close = () => ov.remove();
+  ov.querySelector('[data-no]').onclick = close;
+  ov.onclick = e => { if (e.target === ov) close(); };
+  ov.querySelector('[data-yes]').onclick = () => { close(); onOk(); };
+  ov.querySelector('[data-no]').focus();
 }
 
 // ---------- a spot (what a sticker opens) ----------
@@ -288,27 +295,30 @@ function viewSpotEdit(spot) {
     document.getElementById('itemInput').focus();
   };
   document.getElementById('del').onclick = () => {
-    if (!confirm(`Delete “${spot.name}”? Its NFC sticker will stop working.`)) return;
-    data.spots = data.spots.filter(s => s !== spot);
-    save(); location.hash = '#/spots';
+    confirmSheet({
+      title: `Delete ${spot.name}?`,
+      message: 'Its NFC sticker will stop working until you write it again.',
+      ok: 'Yes, delete it',
+      onOk: () => { data.spots = data.spots.filter(s => s !== spot); save(); location.hash = '#/spots'; },
+    });
   };
 }
 
 // ---------- all spots ----------
 function viewSpots() {
-  const canWriteNfc = 'NDEFReader' in window;
   $app.innerHTML = `
-    <p class="note-text">One note per NFC sticker. Write a sticker, then tapping it opens that note.</p>
+    <p class="note-text">Tap a note to add things from it to your list.</p>
     <div class="spot-notes">
-      ${data.spots.map((s, i) => noteHtml(s, `
-        <h2><a href="#/spot/${s.id}">${esc(s.name)}</a></h2>
-        <div class="mini-magnets">${s.items.slice(0, 5).map(magnetSvg).join('')}</div>
-        <div class="url">${esc(spotUrl(s.id))}</div>
-        <div class="actions">
-          ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write to NFC tag</button>` : ''}
-          <button class="btn small light" data-copy="${s.id}">Copy link</button>
-          <a class="btn small light" href="#/spot/${s.id}/edit">Edit</a>
-        </div>`, i % 2 ? 'tilt-r' : '')).join('')}
+      ${data.spots.map((s, i) => {
+        const c = noteColor(s);
+        const onList = data.list.filter(x => !x.done && x.spot === s.id).length;
+        return `<a class="note spot-card ${i % 2 ? 'tilt-r' : ''}" href="#/spot/${s.id}" style="background:${c.paper}">
+          <span class="pin" style="background:${c.pin}"></span>
+          <h2>${esc(s.name)}</h2>
+          <div class="mini-magnets">${s.items.slice(0, 5).map(magnetSvg).join('')}</div>
+          <span class="card-foot">${onList ? `${onList} on the list` : `${s.items.length} magnets`} <span aria-hidden="true">→</span></span>
+        </a>`;
+      }).join('')}
     </div>
     <h3>Add a spot</h3>
     <form class="add-spot" id="spotForm">
@@ -316,20 +326,8 @@ function viewSpots() {
       <input id="spotName" class="field" placeholder="e.g. kids’ drawer" autocomplete="off">
       <button class="btn" type="submit">Add</button>
     </form>
-    <p class="note-text">${canWriteNfc
-      ? 'Tap “Write to NFC tag”, then hold the sticker to the back of your phone.'
-      : 'To write stickers from this page, open it in Chrome on Android.'}</p>
+    <p class="note-text">Write NFC stickers for your spots in Settings (⚙ top right).</p>
   `;
-
-  $app.querySelectorAll('[data-copy]').forEach(b => {
-    b.onclick = async () => {
-      try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('link copied'); }
-      catch { prompt('Copy this link:', spotUrl(b.dataset.copy)); }
-    };
-  });
-  $app.querySelectorAll('[data-write]').forEach(b => {
-    b.onclick = () => writeSticker(findSpot(b.dataset.write));
-  });
 
   document.getElementById('spotForm').onsubmit = e => {
     e.preventDefault();
@@ -341,6 +339,56 @@ function viewSpots() {
     save();
     location.hash = `#/spot/${id}/edit`;
   };
+}
+
+// ---------- settings: email + NFC stickers, set up once ----------
+function viewSettings() {
+  const canWriteNfc = 'NDEFReader' in window;
+  $app.innerHTML = `
+    <div class="paper settings">
+      <span class="pin"></span>
+      <h1>Settings</h1>
+
+      <h3>Email</h3>
+      <p class="note-text">Where “Email me” sends your list. Saved only on this phone.</p>
+      <form class="edit-row" id="emailForm">
+        <label class="sr" for="emailIn">Email address</label>
+        <input id="emailIn" class="field" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" value="${esc(data.email || '')}">
+        <button class="btn" type="submit">Save</button>
+      </form>
+
+      <h3>NFC stickers</h3>
+      <p class="note-text">${canWriteNfc
+        ? 'Tap “Write”, then hold a sticker to the back of your phone. Tapping that sticker later opens its spot.'
+        : 'Writing stickers works in the app on your Android phone. Here you can copy each sticker’s link.'}</p>
+      <ul class="nfc-rows">
+        ${data.spots.map(s => `<li>
+          <span class="dot" style="background:${noteColor(s).pin}"></span>
+          <span class="nfc-name">${esc(s.name)}</span>
+          ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write</button>` : ''}
+          <button class="btn small light" data-copy="${s.id}" aria-label="Copy link for ${esc(s.name)}">Copy link</button>
+        </li>`).join('')}
+      </ul>
+    </div>
+  `;
+
+  document.getElementById('emailForm').onsubmit = e => {
+    e.preventDefault();
+    const v = document.getElementById('emailIn').value.trim();
+    if (v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('that email looks wrong'); return; }
+    data.email = v; save();
+    toast(v ? '✓ email saved' : 'email removed');
+    document.getElementById('emailIn').blur();
+  };
+  $app.querySelectorAll('[data-copy]').forEach(b => {
+    b.onclick = async () => {
+      try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('link copied'); }
+      catch { prompt('Copy this link:', spotUrl(b.dataset.copy)); }
+    };
+  });
+  $app.querySelectorAll('[data-write]').forEach(b => {
+    b.onclick = () => writeSticker(findSpot(b.dataset.write));
+  });
 }
 
 // ---------- NFC writing (Chrome on Android) ----------
@@ -390,6 +438,7 @@ function render() {
   let nav = 'list';
   if (parts[0] === 'spot' && parts[1]) { viewSpot(decodeURIComponent(parts[1]), parts[2] === 'edit'); nav = ''; }
   else if (parts[0] === 'spots') { viewSpots(); nav = 'spots'; }
+  else if (parts[0] === 'settings') { viewSettings(); nav = 'settings'; }
   else viewList();
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
 }
