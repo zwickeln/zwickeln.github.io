@@ -1,9 +1,10 @@
 // Minimal offline cache so the app opens instantly after an NFC tap.
-const CACHE = 'groceries-v2';
-const FILES = ['./', 'index.html', 'style.css', 'icons.js', 'app.js', 'manifest.json', 'icon.svg'];
+const CACHE = 'groceries-v3';
+// Keep the ?v= numbers in step with index.html.
+const FILES = ['./', 'index.html', 'style.css?v=4', 'icons.js?v=4', 'app.js?v=4', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
@@ -11,10 +12,13 @@ self.addEventListener('activate', e => {
   self.clients.claim();
 });
 // Network first, fall back to cache (so updates show up, but it still works offline).
+// Our own files skip the browser's HTTP cache ('no-cache' = always ask the server
+// whether there's a newer copy), otherwise a 10-minute-old version could load.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
+  const own = new URL(e.request.url).origin === self.location.origin;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, own ? { cache: 'no-cache' } : undefined)
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request))
   );

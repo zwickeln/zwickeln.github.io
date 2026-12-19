@@ -97,7 +97,7 @@ function viewList() {
       ${sp ? `<span class="where">${esc(sp.name)}</span>` : ''}
     </li>`;
   };
-  const blanks = Math.max(2, 7 - open.length - done.length);
+  const blanks = Math.max(1, 4 - open.length - done.length);
 
   $app.innerHTML = `
     <div class="paper">
