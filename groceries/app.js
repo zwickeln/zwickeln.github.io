@@ -110,6 +110,11 @@ function viewList() {
       </ul>
       ${done.length ? `<button class="tear" id="tear">✂ tear off ${done.length} bought item${done.length > 1 ? 's' : ''}</button>` : ''}
     </div>
+    ${open.length ? `<div class="send-row">
+      <button class="btn light" id="emailBtn">${MAIL_ICON}Email me</button>
+      ${navigator.share ? `<button class="btn light" id="shareBtn">${SHARE_ICON}Share</button>` : ''}
+    </div>
+    ${data.email ? `<p class="send-to">sends to ${esc(data.email)} · <button id="changeEmail">change</button></p>` : ''}` : ''}
     ${bottomBar('write an item…', '<button class="btn" type="submit">Add</button>', 'addForm')}
   `;
 
@@ -134,6 +139,60 @@ function viewList() {
 
   const tear = document.getElementById('tear');
   if (tear) tear.onclick = () => { data.list = data.list.filter(i => !i.done); save(); render(); toast('torn off ✂'); };
+
+  const emailBtn = document.getElementById('emailBtn');
+  if (emailBtn) emailBtn.onclick = () => data.email ? emailList() : askEmail(() => { render(); emailList(); });
+  const change = document.getElementById('changeEmail');
+  if (change) change.onclick = () => askEmail(render);
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn) shareBtn.onclick = () => navigator.share({ title: 'Shopping list', text: listText() }).catch(() => {});
+}
+
+// ---------- sending the list ----------
+const MAIL_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+const SHARE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+
+function listText() {
+  const open = data.list.filter(i => !i.done).sort((a, b) => a.addedAt - b.addedAt);
+  const date = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+  const lines = open.map(i => {
+    const sp = i.spot && findSpot(i.spot);
+    return `☐ ${i.name}${sp ? ` (${sp.name})` : ''}`;
+  });
+  return `Shopping list – ${date}\n\n${lines.join('\n')}\n`;
+}
+
+// Opens your email app with the list filled in; you just tap Send.
+function emailList() {
+  const subject = `Shopping list (${data.list.filter(i => !i.done).length} items)`;
+  location.href = `mailto:${encodeURIComponent(data.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(listText())}`;
+}
+
+// The address is saved only on this phone, never in the app's public files.
+function askEmail(then) {
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = `<form class="sheet">
+      <h1>Email me the list</h1>
+      <p class="msg">Which address should the list go to? It’s saved only on this phone.</p>
+      <label class="sr" for="emailIn">Email address</label>
+      <input id="emailIn" class="field" type="email" inputmode="email" autocomplete="email" required
+        placeholder="you@example.com" value="${esc(data.email || '')}" style="width:100%;font-family:inherit;font-size:18px;margin-bottom:16px">
+      <div class="actions" style="justify-content:center">
+        <button class="btn light" type="button" data-close>Cancel</button>
+        <button class="btn" type="submit">Save</button>
+      </div>
+    </form>`;
+  document.body.appendChild(ov);
+  const input = ov.querySelector('#emailIn');
+  input.focus();
+  ov.querySelector('[data-close]').onclick = () => ov.remove();
+  ov.querySelector('form').onsubmit = e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { toast('that email looks wrong'); return; }
+    data.email = v; save(); ov.remove(); then();
+  };
 }
 
 // ---------- a spot (what a sticker opens) ----------
