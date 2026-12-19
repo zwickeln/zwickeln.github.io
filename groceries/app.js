@@ -1,6 +1,6 @@
-// Groceries — NFC-friendly shopping list.
+﻿// Groceries — NFC-friendly shopping list, "fridge note" style.
 // Each NFC sticker holds a link like  https://your-site/#/spot/fridge
-// Tapping it opens the "Fridge" page, where one tap adds an item to the list.
+// Tapping it opens the "Fridge" note, where one tap on a magnet adds the item.
 
 const STORE_KEY = 'groceries-v1';
 
@@ -14,7 +14,17 @@ const DEFAULT_DATA = {
   list: [], // { id, name, spot, done, addedAt }
 };
 
+// Sticky-note colors, picked per spot so each room keeps its own note.
+const NOTE_COLORS = [
+  { paper: '#FFF3A8', pin: '#C8432B' },
+  { paper: '#CFEFE6', pin: '#6B4FC4' },
+  { paper: '#FFDCE3', pin: '#2F6BC4' },
+  { paper: '#DCE8FF', pin: '#2E7D4F' },
+  { paper: '#FFE2C2', pin: '#1E7A80' },
+];
+
 let data = load();
+let justTapped = null; // the magnet to bounce on the next render
 
 function load() {
   try {
@@ -35,6 +45,9 @@ const baseUrl = () => location.origin + location.pathname;
 const spotUrl = id => `${baseUrl()}#/spot/${id}`;
 const findSpot = id => data.spots.find(s => s.id === id);
 const openEntry = name => data.list.find(i => !i.done && norm(i.name) === norm(name));
+const noteColor = spot => NOTE_COLORS[Math.max(0, data.spots.indexOf(spot)) % NOTE_COLORS.length];
+const CHECK = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const PEN_CHECK = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l5 5L21 5"/></svg>';
 
 let toastTimer;
 function toast(msg) {
@@ -57,155 +70,162 @@ function removeOpen(name) {
   save();
 }
 
-// ---------- views ----------
+function noteHtml(spot, inner, extraClass = '') {
+  const c = noteColor(spot);
+  return `<div class="note ${extraClass}" style="background:${c.paper}">
+    <span class="pin" style="background:${c.pin}"></span>${inner}</div>`;
+}
+
+function bottomBar(placeholder, rightHtml, formId) {
+  return `<div class="bottombar"><form id="${formId}">
+    <label class="sr" for="${formId}-in">${esc(placeholder)}</label>
+    <input id="${formId}-in" type="text" placeholder="${esc(placeholder)}" autocomplete="off" enterkeyhint="done">
+    ${rightHtml}
+  </form></div>`;
+}
+
+// ---------- shopping list ----------
 function viewList() {
   const open = data.list.filter(i => !i.done).sort((a, b) => a.addedAt - b.addedAt);
   const done = data.list.filter(i => i.done);
 
   const row = i => {
     const sp = i.spot && findSpot(i.spot);
-    return `<li data-id="${i.id}" class="${i.done ? 'done' : ''}">
-      <span class="check">${i.done ? '✓' : ''}</span>
-      <span class="name">${esc(i.name)}</span>
-      ${sp ? `<span class="tag">${sp.emoji} ${esc(sp.name)}</span>` : ''}
-      <button class="remove" data-remove="${i.id}" aria-label="Remove">×</button>
+    return `<li data-id="${i.id}" class="${i.done ? 'done' : ''}" role="checkbox" aria-checked="${i.done}" tabindex="0">
+      <span class="box">${i.done ? PEN_CHECK : ''}</span>
+      <span class="name">${esc(i.name.toLowerCase())}</span>
+      ${sp ? `<span class="where">${esc(sp.name)}</span>` : ''}
     </li>`;
   };
+  const blanks = Math.max(2, 7 - open.length - done.length);
 
   $app.innerHTML = `
-    <h1>Shopping list</h1>
-    <p class="sub">${open.length ? `${open.length} item${open.length > 1 ? 's' : ''} to buy` : 'Nothing to buy right now'}</p>
-    <form class="add-row" id="addForm">
-      <input type="text" id="addInput" placeholder="Add something…" autocomplete="off" enterkeyhint="done">
-      <button class="btn" type="submit">Add</button>
-    </form>
-    ${open.length ? `<ul class="list card">${open.map(row).join('')}</ul>`
-      : `<div class="empty"><div class="big">🧺</div>Tap an NFC sticker around the house to add items.</div>`}
-    ${done.length ? `
-      <h2>In the cart</h2>
-      <ul class="list card">${done.map(row).join('')}</ul>
-      <p><button class="btn ghost small" id="clearDone">Clear ${done.length} bought item${done.length > 1 ? 's' : ''}</button></p>` : ''}
+    <div class="paper">
+      <span class="pin"></span>
+      <h1>Shopping list</h1>
+      ${open.length || done.length ? '' : '<p class="empty-msg">nothing to buy right now ✓<br>tap a sticker to add things</p>'}
+      <ul class="rows">
+        ${open.map(row).join('')}${done.map(row).join('')}
+        ${'<li class="blank" aria-hidden="true"></li>'.repeat(blanks)}
+      </ul>
+      ${done.length ? `<button class="tear" id="tear">✂ tear off ${done.length} bought item${done.length > 1 ? 's' : ''}</button>` : ''}
+    </div>
+    ${bottomBar('write an item…', '<button class="btn" type="submit">Add</button>', 'addForm')}
   `;
 
   document.getElementById('addForm').onsubmit = e => {
     e.preventDefault();
-    const input = document.getElementById('addInput');
-    const v = input.value.trim();
+    const v = document.getElementById('addForm-in').value.trim();
     if (!v) return;
     if (!addToList(v)) toast(`${v} is already on the list`);
     render();
-    document.getElementById('addInput').focus();
+    document.getElementById('addForm-in').focus();
   };
 
-  $app.querySelectorAll('.list li').forEach(li => {
-    li.onclick = e => {
-      const rm = e.target.closest('[data-remove]');
-      if (rm) {
-        data.list = data.list.filter(i => i.id !== rm.dataset.remove);
-      } else {
-        const item = data.list.find(i => i.id === li.dataset.id);
-        item.done = !item.done;
-        buzz();
-      }
-      save(); render();
+  $app.querySelectorAll('.rows li[data-id]').forEach(li => {
+    const toggle = () => {
+      const item = data.list.find(i => i.id === li.dataset.id);
+      item.done = !item.done;
+      buzz(); save(); render();
     };
+    li.onclick = toggle;
+    li.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };
   });
 
-  const clear = document.getElementById('clearDone');
-  if (clear) clear.onclick = () => { data.list = data.list.filter(i => !i.done); save(); render(); };
+  const tear = document.getElementById('tear');
+  if (tear) tear.onclick = () => { data.list = data.list.filter(i => !i.done); save(); render(); toast('torn off ✂'); };
 }
 
+// ---------- a spot (what a sticker opens) ----------
 function viewSpot(id, editing) {
   const spot = findSpot(id);
   if (!spot) {
-    $app.innerHTML = `<div class="empty"><div class="big">🤷</div>No spot called “${esc(id)}”.<br><br>
-      <a href="#/spots">Manage spots</a></div>`;
+    $app.innerHTML = `<div class="empty-state">no note called “${esc(id)}”<br><br><a href="#/spots">see all spots</a></div>`;
     return;
   }
-
   if (editing) return viewSpotEdit(spot);
 
+  const low = data.list.filter(i => !i.done && i.spot === spot.id).map(i => i.name.toLowerCase());
+  const openCount = data.list.filter(i => !i.done).length;
+
   $app.innerHTML = `
-    <div class="spot-head">
-      <span class="spot-emoji">${spot.emoji}</span>
-      <div><h1>${esc(spot.name)}</h1><div class="sub" style="margin:0">Tap what’s running low</div></div>
-    </div>
-    <div class="grid">
+    ${noteHtml(spot, `
+      <h1>${esc(spot.name)}</h1>
+      <p class="low">running low on… ${low.length ? `<b>${esc(low.join(', '))}</b>` : 'nothing yet'}</p>`)}
+    <p class="hint">Tap a magnet to add it</p>
+    <div class="magnets">
       ${spot.items.map(name => {
         const on = !!openEntry(name);
-        return `<button class="item-btn ${on ? 'on' : ''}" data-name="${esc(name)}">
-          <span>${esc(name)}</span>
-          <span class="state">${on ? '✓ On the list' : '+ Add'}</span>
+        const pop = on && justTapped === norm(name);
+        return `<button class="magnet ${on ? 'on' : ''} ${pop ? 'pop' : ''}" data-name="${esc(name)}" aria-pressed="${on}">
+          ${magnetSvg(name)}
+          <span class="label">${esc(name)}</span>
+          ${on ? `<span class="badge">${CHECK}</span>` : ''}
         </button>`;
       }).join('')}
     </div>
-    <h2>Something else?</h2>
-    <form class="add-row" id="otherForm">
-      <input type="text" id="otherInput" placeholder="e.g. Ketchup" autocomplete="off">
-      <button class="btn" type="submit">Add</button>
-    </form>
-    <p class="actions" style="margin-top:20px">
-      <a class="btn ghost small" href="#/">See full list</a>
-      <a class="btn ghost small" href="#/spot/${spot.id}/edit">Edit items</a>
-    </p>
+    <p style="text-align:center;margin-top:22px"><a class="btn small light" href="#/spot/${spot.id}/edit">Edit magnets</a></p>
+    ${bottomBar('write something else…', `<a class="btn" href="#/">List${openCount ? ` · ${openCount}` : ''}</a>`, 'otherForm')}
   `;
+  justTapped = null;
 
-  $app.querySelectorAll('.item-btn').forEach(b => {
+  $app.querySelectorAll('.magnet').forEach(b => {
     b.onclick = () => {
       const name = b.dataset.name;
-      if (openEntry(name)) { removeOpen(name); toast(`Removed ${name}`); }
-      else { addToList(name, spot.id); toast(`✓ ${name} added`); }
+      if (openEntry(name)) { removeOpen(name); toast(`took ${name.toLowerCase()} off`); }
+      else { addToList(name, spot.id); justTapped = norm(name); toast(`✓ ${name.toLowerCase()} added`); }
       buzz(); render();
     };
   });
 
   document.getElementById('otherForm').onsubmit = e => {
     e.preventDefault();
-    const v = document.getElementById('otherInput').value.trim();
+    const v = document.getElementById('otherForm-in').value.trim();
     if (!v) return;
-    toast(addToList(v, spot.id) ? `✓ ${v} added` : `${v} is already on the list`);
+    toast(addToList(v, spot.id) ? `✓ ${v.toLowerCase()} added` : `${v} is already on the list`);
     buzz(); render();
   };
 }
 
 function viewSpotEdit(spot) {
   $app.innerHTML = `
-    <h1>Edit ${esc(spot.name)}</h1>
-    <h2>Name &amp; icon</h2>
-    <div class="add-row">
-      <input type="text" id="emoji" value="${esc(spot.emoji)}" style="flex:0 0 64px;text-align:center" maxlength="4">
-      <input type="text" id="name" value="${esc(spot.name)}">
+    ${noteHtml(spot, `
+      <label class="sr" for="name">Spot name</label>
+      <input id="name" class="field" value="${esc(spot.name)}" style="font-size:40px;font-weight:700;height:60px;background:rgba(255,255,255,.6);width:100%">
+      <p class="low" style="margin-top:10px">tap × to take a magnet off</p>`)}
+    <h3>Magnets</h3>
+    <div class="magnets">
+      ${spot.items.map((n, i) => `
+        <button class="magnet" data-i="${i}" aria-label="Remove ${esc(n)}">
+          ${magnetSvg(n)}
+          <span class="label">${esc(n)}</span>
+          <span class="x">×</span>
+        </button>`).join('') || '<p class="empty-msg">no magnets yet</p>'}
     </div>
-    <h2>Items</h2>
-    <div class="chips">
-      ${spot.items.map((n, i) => `<span class="chip">${esc(n)}<button data-i="${i}" aria-label="Remove">×</button></span>`).join('') || '<span class="note">No items yet</span>'}
-    </div>
-    <form class="add-row" id="itemForm">
-      <input type="text" id="itemInput" placeholder="Add an item…" autocomplete="off">
+    <h3>Add a magnet</h3>
+    <form class="edit-row" id="itemForm">
+      <label class="sr" for="itemInput">Item name</label>
+      <input id="itemInput" class="field" placeholder="e.g. bananas" autocomplete="off">
       <button class="btn" type="submit">Add</button>
     </form>
-    <p class="actions" style="margin-top:24px">
+    <p class="note-text">Drawn magnets exist for milk, eggs, butter, cheese, yogurt, juice, bread, pasta, rice, coffee, cereal, olive oil, apples, bananas, tomatoes, water, toilet paper, toothpaste, soap, shampoo, dish soap, sponges, trash bags and laundry detergent. Anything else gets a colored magnet with its first letter.</p>
+    <div class="done-row">
       <a class="btn" href="#/spot/${spot.id}">Done</a>
       <button class="btn danger" id="del">Delete spot</button>
-    </p>
+    </div>
   `;
 
-  const saveMeta = () => {
-    spot.emoji = document.getElementById('emoji').value.trim() || '📍';
-    spot.name = document.getElementById('name').value.trim() || spot.name;
-    save();
-  };
-  document.getElementById('emoji').onchange = saveMeta;
-  document.getElementById('name').onchange = saveMeta;
+  const saveName = () => { spot.name = document.getElementById('name').value.trim() || spot.name; save(); };
+  document.getElementById('name').onchange = saveName;
 
-  $app.querySelectorAll('.chip button').forEach(b => {
-    b.onclick = () => { saveMeta(); spot.items.splice(+b.dataset.i, 1); save(); render(); };
+  $app.querySelectorAll('.magnet[data-i]').forEach(b => {
+    b.onclick = () => { saveName(); spot.items.splice(+b.dataset.i, 1); save(); render(); };
   });
   document.getElementById('itemForm').onsubmit = e => {
     e.preventDefault();
     const v = document.getElementById('itemInput').value.trim();
-    if (v && !spot.items.some(n => norm(n) === norm(v))) spot.items.push(v);
-    saveMeta(); save(); render();
+    if (v && !spot.items.some(n => norm(n) === norm(v))) spot.items.push(v.charAt(0).toUpperCase() + v.slice(1));
+    saveName(); save(); render();
     document.getElementById('itemInput').focus();
   };
   document.getElementById('del').onclick = () => {
@@ -215,45 +235,39 @@ function viewSpotEdit(spot) {
   };
 }
 
+// ---------- all spots ----------
 function viewSpots() {
   const canWriteNfc = 'NDEFReader' in window;
   $app.innerHTML = `
-    <h1>Spots</h1>
-    <p class="sub">One spot per NFC sticker. Put the link on the sticker; tapping it opens that spot.</p>
-    <div class="card">
-      ${data.spots.map(s => `
-        <div class="spot-row">
-          <div class="top">
-            <span style="font-size:26px">${s.emoji}</span>
-            <a href="#/spot/${s.id}">${esc(s.name)}</a>
-            <span class="tag">${s.items.length} items</span>
-          </div>
-          <div class="url">${esc(spotUrl(s.id))}</div>
-          <div class="actions">
-            ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">📲 Write to NFC tag</button>` : ''}
-            <button class="btn ghost small" data-copy="${s.id}">Copy link</button>
-            <a class="btn ghost small" href="#/spot/${s.id}/edit">Edit</a>
-          </div>
-        </div>`).join('')}
+    <p class="note-text">One note per NFC sticker. Write a sticker, then tapping it opens that note.</p>
+    <div class="spot-notes">
+      ${data.spots.map((s, i) => noteHtml(s, `
+        <h2><a href="#/spot/${s.id}">${esc(s.name)}</a></h2>
+        <div class="mini-magnets">${s.items.slice(0, 5).map(magnetSvg).join('')}</div>
+        <div class="url">${esc(spotUrl(s.id))}</div>
+        <div class="actions">
+          ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write to NFC tag</button>` : ''}
+          <button class="btn small light" data-copy="${s.id}">Copy link</button>
+          <a class="btn small light" href="#/spot/${s.id}/edit">Edit</a>
+        </div>`, i % 2 ? 'tilt-r' : '')).join('')}
     </div>
-    <h2>Add a spot</h2>
-    <form class="add-row" id="spotForm">
-      <input type="text" id="spotEmoji" placeholder="📍" style="flex:0 0 64px;text-align:center" maxlength="4">
-      <input type="text" id="spotName" placeholder="e.g. Kids’ drawer" autocomplete="off">
+    <h3>Add a spot</h3>
+    <form class="add-spot" id="spotForm">
+      <label class="sr" for="spotName">Spot name</label>
+      <input id="spotName" class="field" placeholder="e.g. kids’ drawer" autocomplete="off">
       <button class="btn" type="submit">Add</button>
     </form>
-    <p class="note">${canWriteNfc
-      ? 'Tap “Write to NFC tag”, then hold your phone against the sticker.'
-      : 'To write stickers from this page, open it in Chrome on Android. On iPhone, use the free “NFC Tools” app: Write → Add a record → URL, and paste the link.'}</p>
+    <p class="note-text">${canWriteNfc
+      ? 'Tap “Write to NFC tag”, then hold the sticker to the back of your phone.'
+      : 'To write stickers from this page, open it in Chrome on Android.'}</p>
   `;
 
   $app.querySelectorAll('[data-copy]').forEach(b => {
     b.onclick = async () => {
-      try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('Link copied'); }
+      try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('link copied'); }
       catch { prompt('Copy this link:', spotUrl(b.dataset.copy)); }
     };
   });
-
   $app.querySelectorAll('[data-write]').forEach(b => {
     b.onclick = () => writeSticker(findSpot(b.dataset.write));
   });
@@ -264,7 +278,7 @@ function viewSpots() {
     if (!name) return;
     let id = slug(name);
     while (findSpot(id)) id += '-' + uid().slice(0, 3);
-    data.spots.push({ id, name, emoji: document.getElementById('spotEmoji').value.trim() || '📍', items: [] });
+    data.spots.push({ id, name: name.charAt(0).toUpperCase() + name.slice(1), emoji: '📍', items: [] });
     save();
     location.hash = `#/spot/${id}/edit`;
   };
@@ -275,11 +289,11 @@ async function writeSticker(spot) {
   const ctrl = new AbortController();
   const ov = document.createElement('div');
   ov.className = 'overlay';
-  ov.innerHTML = `<div class="sheet">
-      <div class="nfc-icon">${spot.emoji}</div>
+  ov.innerHTML = `<div class="sheet" style="background:${noteColor(spot).paper}">
+      <div class="nfc-icon">📲</div>
       <h1>${esc(spot.name)}</h1>
       <p class="msg">Hold the sticker against the back of your phone, near the camera.</p>
-      <button class="btn ghost" data-close>Cancel</button>
+      <button class="btn light" data-close>Cancel</button>
     </div>`;
   document.body.appendChild(ov);
   const msg = ov.querySelector('.msg');
