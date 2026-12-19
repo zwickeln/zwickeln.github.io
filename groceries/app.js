@@ -338,6 +338,31 @@ function render() {
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
 // Keep multiple open tabs (e.g. one per NFC tap) in sync.
 window.addEventListener('storage', e => { if (e.key === STORE_KEY) { data = load(); render(); } });
+
+// Android keeps the app alive in the background, so reopening it would show
+// whatever page you left. Opening the app should show the shopping list:
+//  - Leaving a sticker page (e.g. the Fridge) switches back to the list right
+//    away, so the next sticker tap is always a new address and opens its page.
+//  - Leaving any other page (Spots, Edit) for a while also comes back on the list.
+const BACK_TO_LIST_AFTER_MS = 15000;
+const isStickerPage = () => /^#\/spot\/[^/]+$/.test(location.hash);
+let hiddenAt = 0, hashWhenHidden = '';
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    if (isStickerPage()) { history.replaceState(null, '', '#/'); render(); }
+    hiddenAt = Date.now(); hashWhenHidden = location.hash;
+    return;
+  }
+  if (!hiddenAt) return;
+  const away = Date.now() - hiddenAt;
+  hiddenAt = 0;
+  if (away < BACK_TO_LIST_AFTER_MS) return;
+  setTimeout(() => {
+    const cameFromSticker = location.hash !== hashWhenHidden;
+    if (!cameFromSticker && location.hash.replace(/^#\/?/, '') !== '') location.hash = '#/';
+  }, 400);
+});
+
 render();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
