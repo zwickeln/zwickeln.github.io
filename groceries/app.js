@@ -1,4 +1,4 @@
-﻿// Groceries — NFC-friendly shopping list, "fridge note" style.
+﻿// Fridgy — NFC-friendly shopping list, "fridge note" style.
 // Each NFC sticker holds a link like  https://your-site/#/spot/fridge
 // Tapping it opens the "Fridge" note, where one tap on a magnet adds the item.
 
@@ -171,7 +171,7 @@ function listText() {
     const sp = i.spot && findSpot(i.spot);
     return `☐ ${i.name}${sp ? ` (${sp.name})` : ''}`;
   });
-  return `Shopping list – ${date}\n\n${lines.join('\n')}\n`;
+  return `Shopping list – ${date}\n\n${lines.join('\n')}\n\n— sent from Fridgy\n`;
 }
 
 // Opens your email app with the list filled in; you just tap Send.

@@ -1,7 +1,7 @@
 ﻿// Minimal offline cache so the app opens instantly after an NFC tap.
-const CACHE = 'groceries-v4';
+const CACHE = 'groceries-v5';
 // Keep the ?v= numbers in step with index.html.
-const FILES = ['./', 'index.html', 'style.css?v=5', 'icons.js?v=5', 'app.js?v=5', 'manifest.json', 'icon.svg'];
+const FILES = ['./', 'index.html', 'style.css?v=6', 'icons.js?v=6', 'app.js?v=6', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))));
