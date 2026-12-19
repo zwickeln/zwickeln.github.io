@@ -255,16 +255,7 @@ function viewSpots() {
   });
 
   $app.querySelectorAll('[data-write]').forEach(b => {
-    b.onclick = async () => {
-      try {
-        const ndef = new NDEFReader();
-        toast('Hold your phone to the sticker…');
-        await ndef.write({ records: [{ recordType: 'url', data: spotUrl(b.dataset.write) }] });
-        buzz(); toast('✓ Sticker written!');
-      } catch (err) {
-        toast('Could not write: ' + err.message);
-      }
-    };
+    b.onclick = () => writeSticker(findSpot(b.dataset.write));
   });
 
   document.getElementById('spotForm').onsubmit = e => {
@@ -277,6 +268,47 @@ function viewSpots() {
     save();
     location.hash = `#/spot/${id}/edit`;
   };
+}
+
+// ---------- NFC writing (Chrome on Android) ----------
+async function writeSticker(spot) {
+  const ctrl = new AbortController();
+  const ov = document.createElement('div');
+  ov.className = 'overlay';
+  ov.innerHTML = `<div class="sheet">
+      <div class="nfc-icon">${spot.emoji}</div>
+      <h1>${esc(spot.name)}</h1>
+      <p class="msg">Hold the sticker against the back of your phone, near the camera.</p>
+      <button class="btn ghost" data-close>Cancel</button>
+    </div>`;
+  document.body.appendChild(ov);
+  const msg = ov.querySelector('.msg');
+  const btn = ov.querySelector('[data-close]');
+  const close = () => { ctrl.abort(); ov.remove(); };
+  btn.onclick = close;
+
+  try {
+    const ndef = new NDEFReader();
+    await ndef.write(
+      { records: [{ recordType: 'url', data: spotUrl(spot.id) }] },
+      { signal: ctrl.signal, overwrite: true }
+    );
+    buzz();
+    ov.querySelector('.sheet').classList.add('ok');
+    ov.querySelector('.nfc-icon').textContent = '✅';
+    msg.textContent = `Sticker ready! Tapping it now opens ${spot.name}.`;
+    btn.textContent = 'Done';
+    btn.className = 'btn';
+  } catch (err) {
+    if (ctrl.signal.aborted) return;
+    ov.querySelector('.nfc-icon').textContent = '⚠️';
+    msg.textContent = err.name === 'NotAllowedError'
+      ? 'NFC permission was blocked. Allow NFC for this app in Chrome’s site settings, then try again.'
+      : err.name === 'NotReadableError' || err.name === 'NotSupportedError'
+        ? 'NFC is off or unavailable. Turn on NFC in quick settings, then try again.'
+        : `Couldn’t write the sticker (${err.message}). Hold it still for a second and try again.`;
+    btn.textContent = 'Close';
+  }
 }
 
 // ---------- router ----------
