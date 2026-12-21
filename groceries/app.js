@@ -8,7 +8,9 @@ const FRIDGE_ITEMS = ['Milk', 'Protein yogurt', 'Beer', 'Fuze tea', 'Cucumber', 
   'White cheese', 'Cottage', 'Actimel', 'Ketchup', 'Lemon juice'];
 
 const PANTRY_ITEMS = ['Tuna', 'Olives', 'Corn', 'Chocolate waffle', 'Cookies', 'Bamba', 'Dubonim',
-  'Red wine', 'White wine', 'Paper towel', 'Banana', 'Orange', 'Wet wipes', 'Coffee', 'Cold cups', 'Hot cups', 'Dish soap'];
+  'Red wine', 'White wine', 'Paper towel', 'Banana', 'Orange', 'Wet wipes', 'Coffee', 'Cold cups', 'Hot cups', 'Dish soap',
+  'Kariot', 'Apropo', 'Milka', 'Trash bags'];
+const PANTRY_ADDED = ['Kariot', 'Apropo', 'Milka', 'Trash bags'];
 
 const BATHROOM_ITEMS = ['Deodorant', 'Toilet paper', 'Shampoo', 'Toothpaste', 'Hand soap', 'Mouthwash'];
 
@@ -68,6 +70,14 @@ function upgrade(d) {
     const cleaning = d.spots.find(s => s.id === 'cleaning');
     if (cleaning) cleaning.items = [...CLEANING_ITEMS];
     d.done.push('cleaning-list-1');
+    localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  }
+  if (!d.done.includes('pantry-add-1')) {
+    const pantry = d.spots.find(s => s.id === 'pantry');
+    if (pantry) PANTRY_ADDED.forEach(n => {
+      if (!pantry.items.some(i => i.toLowerCase() === n.toLowerCase())) pantry.items.push(n);
+    });
+    d.done.push('pantry-add-1');
     localStorage.setItem(STORE_KEY, JSON.stringify(d));
   }
   return d;

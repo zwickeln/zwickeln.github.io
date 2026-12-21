@@ -316,6 +316,32 @@ const ICONS = {
     <path d="M36 70 H64" stroke-width="2.5" stroke-linecap="round"/>
     <path d="M46 84 L54 84 L54 88 L46 88 Z" fill="#E4EAF3" stroke-width="2"/>
     <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#BDE6F7" stroke-width="3" stroke-linecap="round"/>`,
+
+  kariot: `<path d="M20 22 L30 12 L88 12 L78 22 Z" fill="#F7A9C0"/>
+    <path d="M78 22 L88 12 L88 94 L78 104 Z" fill="#B83A5E"/>
+    <rect x="20" y="22" width="58" height="82" fill="#E8517A"/>
+    <circle cx="49" cy="66" r="22" fill="#FFF3E0"/>
+    <g fill="#E8B866" stroke="#2A2622" stroke-width="2">
+      <path d="M36 58 L48 56 L50 66 L38 68 Z"/><path d="M50 64 L62 62 L62 74 L50 74 Z"/><path d="M40 70 L50 72 L48 80 L38 78 Z"/>
+    </g>
+    <g fill="#5A3318" stroke="none"><circle cx="43" cy="62" r="2.2"/><circle cx="56" cy="68" r="2.2"/><circle cx="44" cy="75" r="2"/></g>
+    <path d="M30 34 H68" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`,
+
+  apropo: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#2E9E5B"/>
+    <path d="M20 22 L80 22 M18 94 L82 94" stroke="#1F7A44" stroke-width="2.5"/>
+    <path d="M30 34 H70" stroke="#F7D35C" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="50" cy="66" r="22" fill="#FFF3C4" stroke="none"/>
+    <g fill="#F2B640" stroke="#2A2622" stroke-width="2" stroke-linejoin="round">
+      <path d="M36 54 L48 60 L36 66 Z"/><path d="M52 52 L64 58 L52 64 Z"/><path d="M42 70 L54 76 L42 82 Z"/><path d="M56 68 L66 76 L54 80 Z"/>
+    </g>`,
+
+  milka: `<path d="M6 40 L94 40 L94 80 L6 80 Z" fill="#8A6FC9"/>
+    <path d="M6 40 L22 40 L22 80 L6 80 Z M78 40 L94 40 L94 80 L78 80 Z" fill="#C9D3DA"/>
+    <path d="M22 40 V80 M78 40 V80" stroke-width="2.5"/>
+    <path d="M30 70 C34 56 46 52 50 60 C54 52 66 56 70 70" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+    <path d="M30 50 H70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <g transform="rotate(-10 72 88)"><rect x="58" y="80" width="30" height="18" rx="2" fill="#6B3E1E"/>
+      <path d="M68 80 V98 M78 80 V98 M58 89 H88" stroke="#4A2812" stroke-width="2"/></g>`,
 };
 
 const ICON_ALIASES = {
@@ -334,6 +360,7 @@ const ICON_ALIASES = {
   oranges: 'orange', 'wet wipe': 'wet wipes', wipes: 'wet wipes', 'cold cup': 'cold cups', 'hot cup': 'hot cups',
   'dish soup': 'dish soap', deodorants: 'deodorant', deo: 'deodorant',
   'mouth wash': 'mouthwash', 'tooth paste': 'toothpaste',
+  krayot: 'kariot', kariyot: 'kariot', 'apropos': 'apropo', 'milka chocolate': 'milka',
   'fabric softener': 'softener', conditioner: 'softener', 'toilet cleaners': 'toilet cleaner', 'toilet bowl cleaner': 'toilet cleaner',
 };
 
