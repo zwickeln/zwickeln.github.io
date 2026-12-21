@@ -338,15 +338,19 @@ const ICONS = {
     <path d="M36 70 H64 M46 84 V90 H54 V84" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
     <circle cx="34" cy="82" r="3" fill="#F7D35C" stroke="none"/><circle cx="66" cy="76" r="2.5" fill="#E0322A" stroke="none"/>`,
 
-  kariot: `<path d="M20 22 L30 12 L88 12 L78 22 Z" fill="#F7A9C0"/>
-    <path d="M78 22 L88 12 L88 94 L78 104 Z" fill="#B83A5E"/>
-    <rect x="20" y="22" width="58" height="82" fill="#E8517A"/>
-    <circle cx="49" cy="66" r="22" fill="#FFF3E0"/>
-    <g fill="#E8B866" stroke="#2A2622" stroke-width="2">
-      <path d="M36 58 L48 56 L50 66 L38 68 Z"/><path d="M50 64 L62 62 L62 74 L50 74 Z"/><path d="M40 70 L50 72 L48 80 L38 78 Z"/>
-    </g>
-    <g fill="#5A3318" stroke="none"><circle cx="43" cy="62" r="2.2"/><circle cx="56" cy="68" r="2.2"/><circle cx="44" cy="75" r="2"/></g>
-    <path d="M30 34 H68" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`,
+  kariot: `<path d="M18 22 L28 12 L90 12 L80 22 Z" fill="#3A4FB0"/>
+    <path d="M80 22 L90 12 L90 94 L80 104 Z" fill="#1A2566"/>
+    <rect x="18" y="22" width="62" height="82" fill="#26348A"/>
+    <path d="M18 70 C34 56 56 64 80 44 L80 56 C58 74 36 66 18 80 Z" fill="#6F86E0" stroke="none" opacity=".8"/>
+    <rect x="60" y="26" width="16" height="8" rx="2" fill="#E0322A" stroke="none"/>
+    <path d="M24 52 C24 44 36 42 48 44 C60 42 74 44 74 52 C74 60 62 62 48 60 C36 62 24 60 24 52 Z" fill="#FFFFFF" stroke-width="2.5"/>
+    <path d="M34 50 C40 47 56 47 64 50 M38 55 C44 53 54 53 60 55" fill="none" stroke="#9FB0EE" stroke-width="2.5" stroke-linecap="round"/>
+    <g stroke-width="2"><rect x="24" y="30" width="16" height="12" rx="3" fill="#D9A15C" transform="rotate(-15 32 36)"/>
+      <rect x="40" y="78" width="18" height="14" rx="3" fill="#D9A15C" transform="rotate(10 49 85)"/>
+      <rect x="58" y="72" width="18" height="16" rx="3" fill="#D9A15C" transform="rotate(-8 67 80)"/></g>
+    <ellipse cx="67" cy="79" rx="6" ry="4.5" fill="#8A4B1E" stroke="none"/>
+    <ellipse cx="66" cy="78" rx="2" ry="1.4" fill="#C98B4A" stroke="none"/>
+    <g fill="#B5763A" stroke="none" opacity=".7"><circle cx="45" cy="84" r="1"/><circle cx="52" cy="86" r="1"/><circle cx="29" cy="36" r="1"/></g>`,
 
   apropo: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#E07A1C"/>
     <path d="M20 22 L80 22 M18 94 L82 94" stroke="#B5600F" stroke-width="2.5"/>
