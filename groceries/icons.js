@@ -165,13 +165,13 @@ const ICONS = {
 
   grapes: `<path d="M50 22 L54 8" fill="none" stroke-width="4" stroke-linecap="round"/>
     <path d="M54 14 C62 6 74 8 78 12 C70 20 60 20 54 14 Z" fill="#4CA85A"/>
-    <g fill="#8E5BC8">
+    <g fill="#B5D96A">
       <circle cx="34" cy="34" r="11"/><circle cx="54" cy="32" r="11"/><circle cx="72" cy="38" r="11"/>
       <circle cx="42" cy="52" r="11"/><circle cx="62" cy="54" r="11"/>
       <circle cx="30" cy="56" r="10"/><circle cx="50" cy="72" r="11"/><circle cx="68" cy="72" r="10"/>
       <circle cx="40" cy="88" r="10"/><circle cx="58" cy="92" r="10"/>
     </g>
-    <circle cx="31" cy="31" r="3" fill="#FFFFFF" opacity=".6" stroke="none"/>`,
+    <g fill="#E4F3B8" stroke="none" opacity=".8"><circle cx="31" cy="31" r="3"/><circle cx="51" cy="29" r="3"/><circle cx="39" cy="49" r="3"/><circle cx="47" cy="69" r="3"/></g>`,
 
   'white cheese': `<path d="M16 46 L84 46 L80 100 L20 100 Z" fill="#2F6BC4"/>
     <rect x="12" y="36" width="76" height="12" rx="4" fill="#FFFFFF"/>
@@ -204,11 +204,14 @@ const ICONS = {
     <path d="M62 58 C66 54 70 54 72 56" fill="none" stroke="#4CA85A" stroke-width="3" stroke-linecap="round"/>
     <path d="M44 70 L58 70 M51 63 L51 78" stroke="#E3B93A" stroke-width="2" stroke-linecap="round"/>`,
 
-  tuna: `<path d="M14 54 L14 82 A36 12 0 0 0 86 82 L86 54" fill="#C9D3DA"/>
-    <path d="M15.5 60 L84.5 60 L84.5 78 C70 86 30 86 15.5 78 Z" fill="#2F6BC4" stroke="none"/>
-    <ellipse cx="50" cy="54" rx="36" ry="12" fill="#E4EAF3"/>
-    <ellipse cx="50" cy="54" rx="26" ry="7" fill="none" stroke-width="2"/>
-    <path d="M36 70 C42 64 54 64 60 70 C54 76 42 76 36 70 Z M60 70 L66 65 L66 75 Z" fill="#FFFFFF" stroke="none"/>`,
+  tuna: `<path d="M12 50 L12 84 A38 12 0 0 0 88 84 L88 50" fill="#C9D3DA"/>
+    <path d="M13.5 56 L86.5 56 L86.5 80 C72 88 28 88 13.5 80 Z" fill="#1E4F9E" stroke="none"/>
+    <path d="M13.5 70 C34 64 66 76 86.5 68 L86.5 76 C66 84 34 72 13.5 78 Z" fill="#E0322A" stroke="none"/>
+    <path d="M34 60 L36.4 65 L42 65.6 L37.8 69.2 L39 74.6 L34 71.8 L29 74.6 L30.2 69.2 L26 65.6 L31.6 65 Z" fill="#F7D35C" stroke="none"/>
+    <path d="M50 64 C56 58 66 58 72 64 C66 70 56 70 50 64 Z M72 64 L78 59 L78 69 Z" fill="#FFFFFF" stroke="none"/>
+    <ellipse cx="50" cy="50" rx="38" ry="12" fill="#E4EAF3"/>
+    <ellipse cx="50" cy="50" rx="28" ry="7.5" fill="none" stroke-width="2"/>
+    <path d="M62 46 C66 44 70 46 70 48" fill="none" stroke-width="2.5" stroke-linecap="round"/>`,
 
   olives: `<rect x="26" y="14" width="48" height="14" rx="3" fill="#2E7D4F"/>
     <path d="M24 28 L76 28 C82 34 84 40 84 48 L84 98 C84 102 80 104 76 104 L24 104 C20 104 16 102 16 98 L16 48 C16 40 18 34 24 28 Z" fill="#E6EFD8"/>
