@@ -286,6 +286,19 @@ const ICONS = {
     <path d="M22.5 50 L77.5 50 L74.8 76 L25.2 76 Z" fill="#B5763A" stroke="none"/>
     <rect x="16" y="18" width="68" height="12" rx="4" fill="#3C4248"/>
     <path d="M38 12 C34 6 42 4 38 -2 M58 12 C54 6 62 4 58 -2" fill="none" stroke="#9AA3A8" stroke-width="3" stroke-linecap="round"/>`,
+
+  deodorant: `<rect x="32" y="8" width="36" height="20" rx="8" fill="#9FC2DF"/>
+    <rect x="30" y="26" width="40" height="8" rx="2" fill="#E4EAF3"/>
+    <path d="M30 34 L70 34 L72 98 C72 102 68 104 64 104 L36 104 C32 104 28 102 28 98 Z" fill="#2F6BC4"/>
+    <path d="M29.5 56 L70.6 56 L71.2 80 L28.8 80 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M40 68 C44 62 48 74 52 68 C56 62 60 74 62 68" fill="none" stroke="#2F6BC4" stroke-width="3" stroke-linecap="round"/>`,
+
+  mouthwash: `<rect x="36" y="6" width="28" height="16" rx="3" fill="#FFFFFF"/>
+    <path d="M36 14 H64" stroke-width="2"/>
+    <path d="M40 22 L60 22 L60 30 C72 34 78 42 78 54 L78 98 C78 102 74 104 70 104 L30 104 C26 104 22 102 22 98 L22 54 C22 42 28 34 40 30 Z" fill="#3FC1B0"/>
+    <path d="M23.5 58 L76.5 58 L76.5 84 L23.5 84 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M40 66 C40 62 46 62 50 66 C54 62 60 62 60 66 C60 74 56 78 52 78 L48 78 C44 78 40 74 40 66 Z" fill="#E4F7F4" stroke="#1E7A80" stroke-width="2.2"/>
+    <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#B5ECE4" stroke-width="3" stroke-linecap="round"/>`,
 };
 
 const ICON_ALIASES = {
@@ -302,7 +315,8 @@ const ICON_ALIASES = {
   'tuna can': 'tuna', olive: 'olives', 'chocolate waffles': 'chocolate waffle', waffles: 'chocolate waffle', waffle: 'chocolate waffle',
   cookie: 'cookies', 'red wines': 'red wine', 'white wines': 'white wine', 'paper towels': 'paper towel',
   oranges: 'orange', 'wet wipe': 'wet wipes', wipes: 'wet wipes', 'cold cup': 'cold cups', 'hot cup': 'hot cups',
-  'dish soup': 'dish soap',
+  'dish soup': 'dish soap', deodorants: 'deodorant', deo: 'deodorant',
+  'mouth wash': 'mouthwash', 'tooth paste': 'toothpaste',
 };
 
 const MAGNET_COLORS = ['#2F6BC4', '#B85A12', '#2E7D4F', '#6B4FC4', '#C8432B', '#1E7A80', '#A0447A'];

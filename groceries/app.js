@@ -10,11 +10,13 @@ const FRIDGE_ITEMS = ['Milk', 'Protein yogurt', 'Beer', 'Fuze tea', 'Cucumber', 
 const PANTRY_ITEMS = ['Tuna', 'Olives', 'Corn', 'Chocolate waffle', 'Cookies', 'Bamba', 'Dubonim',
   'Red wine', 'White wine', 'Paper towel', 'Banana', 'Orange', 'Wet wipes', 'Coffee', 'Cold cups', 'Hot cups', 'Dish soap'];
 
+const BATHROOM_ITEMS = ['Deodorant', 'Toilet paper', 'Shampoo', 'Toothpaste', 'Hand soap', 'Mouthwash'];
+
 const DEFAULT_DATA = {
   spots: [
     { id: 'fridge',   name: 'Fridge',   emoji: '🧊', items: FRIDGE_ITEMS },
     { id: 'pantry',   name: 'Pantry',   emoji: '🥫', items: PANTRY_ITEMS },
-    { id: 'bathroom', name: 'Bathroom', emoji: '🧻', items: ['Toilet paper', 'Toothpaste', 'Soap', 'Shampoo'] },
+    { id: 'bathroom', name: 'Bathroom', emoji: '🧻', items: BATHROOM_ITEMS },
     { id: 'cleaning', name: 'Cleaning', emoji: '🧽', items: ['Dish soap', 'Sponges', 'Trash bags', 'Laundry detergent'] },
   ],
   list: [], // { id, name, spot, done, addedAt }
@@ -52,6 +54,12 @@ function upgrade(d) {
     const pantry = d.spots.find(s => s.id === 'pantry');
     if (pantry) pantry.items = [...PANTRY_ITEMS];
     d.done.push('pantry-list-1');
+    localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  }
+  if (!d.done.includes('bathroom-list-1')) {
+    const bathroom = d.spots.find(s => s.id === 'bathroom');
+    if (bathroom) bathroom.items = [...BATHROOM_ITEMS];
+    d.done.push('bathroom-list-1');
     localStorage.setItem(STORE_KEY, JSON.stringify(d));
   }
   return d;
