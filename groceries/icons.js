@@ -236,14 +236,16 @@ const ICONS = {
       <rect x="41" y="70" width="16" height="9" rx="4.5" transform="rotate(5 49 74)"/>
     </g>`,
 
-  dubonim: `<g fill="#6B3E1E">
-      <circle cx="34" cy="30" r="10"/><circle cx="66" cy="30" r="10"/>
-      <circle cx="50" cy="48" r="22"/>
-      <ellipse cx="50" cy="84" rx="26" ry="22"/>
-    </g>
-    <circle cx="42" cy="44" r="3" fill="#2A2622" stroke="none"/><circle cx="58" cy="44" r="3" fill="#2A2622" stroke="none"/>
-    <ellipse cx="50" cy="55" rx="7" ry="5" fill="#B5763A" stroke="none"/>
-    <path d="M38 76 C44 70 56 70 62 76" fill="none" stroke="#8A5A30" stroke-width="2.5" stroke-linecap="round"/>`,
+  dubonim: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#B3262E"/>
+    <path d="M20 22 L80 22 M18 94 L82 94" stroke="#8A1A22" stroke-width="2.5"/>
+    <circle cx="50" cy="60" r="28" fill="#BFE0F5" stroke="none"/>
+    <path d="M30 32 H70" stroke="#F7D35C" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="36" cy="56" r="6" fill="#9A5A2A" stroke-width="2"/><circle cx="64" cy="56" r="6" fill="#9A5A2A" stroke-width="2"/>
+    <circle cx="50" cy="70" r="17" fill="#9A5A2A" stroke-width="2.5"/>
+    <path d="M32 62 C32 46 68 46 68 62 Z" fill="#E0322A" stroke-width="2.5"/>
+    <ellipse cx="50" cy="77" rx="8" ry="6" fill="#E8C690" stroke="none"/>
+    <circle cx="44" cy="69" r="2.4" fill="#2A2622" stroke="none"/><circle cx="56" cy="69" r="2.4" fill="#2A2622" stroke="none"/>
+    <circle cx="50" cy="75" r="2.2" fill="#2A2622" stroke="none"/>`,
 
   'red wine': `<rect x="43" y="4" width="14" height="18" rx="2" fill="#7A1E2C"/>
     <path d="M43 22 L57 22 L57 36 C66 40 70 46 70 56 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 56 C30 46 34 40 43 36 Z" fill="#5A1420"/>
