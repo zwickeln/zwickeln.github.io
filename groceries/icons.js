@@ -211,11 +211,16 @@ const ICONS = {
     <path d="M50 46 C60 50 62 70 50 82 C38 70 40 50 50 46 Z" fill="#F7D35C" stroke-width="2"/>
     <path d="M46 56 H54 M45 64 H55 M46 72 H54" stroke="#D9A21A" stroke-width="2"/>`,
 
-  'chocolate waffle': `<rect x="8" y="34" width="84" height="48" rx="6" fill="#6B3E1E"/>
-    <path d="M8 46 L92 46 M8 58 L92 58 M8 70 L92 70" stroke="#4A2812" stroke-width="2"/>
-    <path d="M22 34 V82 M36 34 V82 M50 34 V82 M64 34 V82 M78 34 V82" stroke="#4A2812" stroke-width="2"/>
-    <path d="M8 40 L8 28 L92 28 L92 40" fill="#E8C690"/>
-    <path d="M8 76 L8 88 L92 88 L92 76" fill="#E8C690"/>`,
+  'chocolate waffle': `<rect x="4" y="34" width="92" height="44" rx="5" fill="#E0322A"/>
+    <path d="M78 34 L96 34 L96 78 L78 78 Z" fill="#D7DDE2" stroke="none"/>
+    <path d="M78 34 L78 78" stroke-width="2"/>
+    <g transform="rotate(-14 42 60)">
+      <rect x="16" y="46" width="52" height="24" fill="#E8B866"/>
+      <path d="M16 52 H68 M16 58 H68 M16 64 H68" stroke="#5A3318" stroke-width="3"/>
+      <path d="M16 49 H68 M16 55 H68 M16 61 H68 M16 67 H68" stroke="#F4D39A" stroke-width="1.2"/>
+      <rect x="16" y="46" width="52" height="24" fill="none"/>
+    </g>
+    <rect x="70" y="58" width="16" height="12" rx="2" fill="#5A3318" transform="rotate(8 78 64)"/>`,
 
   cookies: `<circle cx="50" cy="60" r="38" fill="#D9A15C"/>
     <g fill="#5A3318" stroke="none"><circle cx="34" cy="46" r="5"/><circle cx="58" cy="40" r="4.5"/><circle cx="66" cy="62" r="5"/><circle cx="44" cy="70" r="5"/><circle cx="30" cy="66" r="3.5"/><circle cx="56" cy="82" r="4"/><circle cx="72" cy="80" r="3"/></g>`,
