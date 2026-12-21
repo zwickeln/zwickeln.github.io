@@ -5,7 +5,7 @@
 const STORE_KEY = 'groceries-v1';
 
 const FRIDGE_ITEMS = ['Milk', 'Protein yogurt', 'Beer', 'Fuze tea', 'Cucumber', 'Tomato', 'Grapes',
-  'White cheese', 'Cottage', 'Actimel', 'Ketchup', 'Lemon juice'];
+  'White cheese', 'Cottage', 'Actimel', 'Ketchup', 'Lemon juice', 'Hummus'];
 
 const PANTRY_ITEMS = ['Tuna', 'Olives', 'Corn', 'Chocolate waffle', 'Cookies', 'Bamba', 'Dubonim',
   'Red wine', 'White wine', 'Paper towel', 'Banana', 'Orange', 'Wet wipes', 'Coffee', 'Cold cups', 'Hot cups', 'Dish soap',
@@ -78,6 +78,12 @@ function upgrade(d) {
       if (!pantry.items.some(i => i.toLowerCase() === n.toLowerCase())) pantry.items.push(n);
     });
     d.done.push('pantry-add-1');
+    localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  }
+  if (!d.done.includes('fridge-add-1')) {
+    const fridge = d.spots.find(s => s.id === 'fridge');
+    if (fridge && !fridge.items.some(i => i.toLowerCase() === 'hummus')) fridge.items.push('Hummus');
+    d.done.push('fridge-add-1');
     localStorage.setItem(STORE_KEY, JSON.stringify(d));
   }
   return d;

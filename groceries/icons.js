@@ -342,6 +342,14 @@ const ICONS = {
     <path d="M30 50 H70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
     <g transform="rotate(-10 72 88)"><rect x="58" y="80" width="30" height="18" rx="2" fill="#6B3E1E"/>
       <path d="M68 80 V98 M78 80 V98 M58 89 H88" stroke="#4A2812" stroke-width="2"/></g>`,
+
+  hummus: `<path d="M12 56 L88 56 L82 96 C82 100 78 102 74 102 L26 102 C22 102 18 100 18 96 Z" fill="#FFFFFF"/>
+    <path d="M14.5 64 L85.5 64 L83.4 80 L16.6 80 Z" fill="#E8C690" stroke="none"/>
+    <ellipse cx="50" cy="52" rx="40" ry="11" fill="#F2DDB0"/>
+    <path d="M26 52 C34 44 44 58 52 50 C60 42 68 56 76 50" fill="none" stroke="#D9B477" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="50" cy="52" r="5" fill="#E8C24A" stroke="none" opacity=".9"/>
+    <g fill="#C8432B" stroke="none"><circle cx="38" cy="50" r="1.6"/><circle cx="60" cy="54" r="1.6"/><circle cx="46" cy="56" r="1.4"/></g>
+    <g fill="#4CA85A" stroke="none"><circle cx="64" cy="48" r="2"/><circle cx="34" cy="55" r="1.8"/></g>`,
 };
 
 const ICON_ALIASES = {
@@ -360,7 +368,7 @@ const ICON_ALIASES = {
   oranges: 'orange', 'wet wipe': 'wet wipes', wipes: 'wet wipes', 'cold cup': 'cold cups', 'hot cup': 'hot cups',
   'dish soup': 'dish soap', deodorants: 'deodorant', deo: 'deodorant',
   'mouth wash': 'mouthwash', 'tooth paste': 'toothpaste',
-  krayot: 'kariot', kariyot: 'kariot', 'apropos': 'apropo', 'milka chocolate': 'milka',
+  humus: 'hummus', houmous: 'hummus', krayot: 'kariot', kariyot: 'kariot', 'apropos': 'apropo', 'milka chocolate': 'milka',
   'fabric softener': 'softener', conditioner: 'softener', 'toilet cleaners': 'toilet cleaner', 'toilet bowl cleaner': 'toilet cleaner',
 };
 
