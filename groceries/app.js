@@ -4,9 +4,12 @@
 
 const STORE_KEY = 'groceries-v1';
 
+const FRIDGE_ITEMS = ['Milk', 'Protein yogurt', 'Beer', 'Fuze tea', 'Cucumber', 'Tomato', 'Grapes',
+  'White cheese', 'Cottage', 'Actimel', 'Ketchup', 'Lemon juice'];
+
 const DEFAULT_DATA = {
   spots: [
-    { id: 'fridge',   name: 'Fridge',   emoji: '🧊', items: ['Milk', 'Eggs', 'Butter', 'Cheese', 'Yogurt', 'Juice'] },
+    { id: 'fridge',   name: 'Fridge',   emoji: '🧊', items: FRIDGE_ITEMS },
     { id: 'pantry',   name: 'Pantry',   emoji: '🥫', items: ['Bread', 'Pasta', 'Rice', 'Coffee', 'Cereal', 'Olive oil'] },
     { id: 'bathroom', name: 'Bathroom', emoji: '🧻', items: ['Toilet paper', 'Toothpaste', 'Soap', 'Shampoo'] },
     { id: 'cleaning', name: 'Cleaning', emoji: '🧽', items: ['Dish soap', 'Sponges', 'Trash bags', 'Laundry detergent'] },
@@ -29,9 +32,20 @@ let justTapped = null; // the magnet to bounce on the next render
 function load() {
   try {
     const raw = localStorage.getItem(STORE_KEY);
-    if (raw) return JSON.parse(raw);
+    if (raw) return upgrade(JSON.parse(raw));
   } catch (e) { /* fall through */ }
   return structuredClone(DEFAULT_DATA);
+}
+// One-time changes to data already saved on the phone.
+function upgrade(d) {
+  d.done = d.done || [];
+  if (!d.done.includes('fridge-list-1')) {
+    const fridge = d.spots.find(s => s.id === 'fridge');
+    if (fridge) fridge.items = [...FRIDGE_ITEMS];
+    d.done.push('fridge-list-1');
+    localStorage.setItem(STORE_KEY, JSON.stringify(d));
+  }
+  return d;
 }
 function save() { localStorage.setItem(STORE_KEY, JSON.stringify(data)); }
 

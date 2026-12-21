@@ -1,4 +1,4 @@
-// Product-shaped "magnet" drawings. Each entry is the inside of an
+﻿// Product-shaped "magnet" drawings. Each entry is the inside of an
 // <svg viewBox="0 0 100 110"> whose default stroke is the dark outline.
 // Items without a drawing get a plain colored magnet with their initial.
 
@@ -132,6 +132,67 @@ const ICONS = {
     <path d="M42 14 L58 14 L60 24 C68 28 72 32 72 40 L72 98 C72 102 70 104 66 104 L34 104 C30 104 28 102 28 98 L28 40 C28 32 32 28 40 24 Z" fill="#D7EEFA"/>
     <rect x="29.5" y="56" width="41" height="22" fill="#2F6BC4" stroke="none"/>
     <path d="M30 88 H70 M30 46 H70" stroke="#A9D3EE" stroke-width="2.5"/>`,
+
+  'protein yogurt': `<path d="M18 30 L82 30 L72 102 L28 102 Z" fill="#FFFFFF"/>
+    <path d="M21 50 L79 50 L75.2 80 L24.8 80 Z" fill="#2E3A59" stroke="none"/>
+    <text x="50" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF" stroke="none">PRO</text>
+    <ellipse cx="50" cy="30" rx="34" ry="9" fill="#9FC2DF"/>`,
+
+  beer: `<rect x="42" y="4" width="16" height="8" rx="2" fill="#E3B93A"/>
+    <path d="M43 12 L57 12 L57 32 C57 38 70 42 70 54 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 54 C30 42 43 38 43 32 Z" fill="#8A4B12"/>
+    <path d="M31.5 60 L68.5 60 L68.5 84 L31.5 84 Z" fill="#F4E6C4" stroke="none"/>
+    <circle cx="50" cy="72" r="7" fill="#C8432B" stroke="none"/>
+    <path d="M37 46 L37 96" stroke="#B5763A" stroke-width="3" stroke-linecap="round"/>`,
+
+  'fuze tea': `<rect x="39" y="4" width="22" height="10" rx="2" fill="#2E7D4F"/>
+    <path d="M41 14 L59 14 L60 24 C68 28 72 32 72 40 L72 98 C72 102 70 104 66 104 L34 104 C30 104 28 102 28 98 L28 40 C28 32 32 28 40 24 Z" fill="#E8A04A"/>
+    <rect x="29.5" y="52" width="41" height="34" fill="#FFF3D6" stroke="none"/>
+    <circle cx="44" cy="69" r="8" fill="#F4A07A" stroke="#2A2622" stroke-width="2"/>
+    <path d="M52 64 C58 58 64 60 66 62 C62 68 56 68 52 64 Z" fill="#4CA85A" stroke-width="2"/>
+    <text x="50" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" stroke="none">TEA</text>`,
+
+  cucumber: `<path d="M22 92 C12 82 18 66 34 50 L58 26 C70 14 86 16 90 22 C96 30 90 44 78 56 L54 80 C40 94 30 100 22 92 Z" fill="#4CA85A"/>
+    <path d="M30 80 C40 70 60 46 80 28" fill="none" stroke="#8ED07A" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="44" cy="68" r="2" fill="#2E7D4F" stroke="none"/><circle cx="62" cy="50" r="2" fill="#2E7D4F" stroke="none"/>
+    <circle cx="56" cy="64" r="2" fill="#2E7D4F" stroke="none"/><circle cx="74" cy="40" r="2" fill="#2E7D4F" stroke="none"/>`,
+
+  grapes: `<path d="M50 22 L54 8" fill="none" stroke-width="4" stroke-linecap="round"/>
+    <path d="M54 14 C62 6 74 8 78 12 C70 20 60 20 54 14 Z" fill="#4CA85A"/>
+    <g fill="#8E5BC8">
+      <circle cx="34" cy="34" r="11"/><circle cx="54" cy="32" r="11"/><circle cx="72" cy="38" r="11"/>
+      <circle cx="42" cy="52" r="11"/><circle cx="62" cy="54" r="11"/>
+      <circle cx="30" cy="56" r="10"/><circle cx="50" cy="72" r="11"/><circle cx="68" cy="72" r="10"/>
+      <circle cx="40" cy="88" r="10"/><circle cx="58" cy="92" r="10"/>
+    </g>
+    <circle cx="31" cy="31" r="3" fill="#FFFFFF" opacity=".6" stroke="none"/>`,
+
+  'white cheese': `<path d="M16 46 L84 46 L80 100 L20 100 Z" fill="#FFFFFF"/>
+    <rect x="12" y="36" width="76" height="12" rx="4" fill="#2F6BC4"/>
+    <path d="M19 62 L81 62 L79.8 82 L20.2 82 Z" fill="#DCE8FF" stroke="none"/>
+    <text x="50" y="77" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" fill="#2F6BC4" stroke="none">5%</text>`,
+
+  cottage: `<path d="M14 48 L86 48 L82 98 C82 102 78 104 74 104 L26 104 C22 104 18 102 18 98 Z" fill="#FFFFFF"/>
+    <ellipse cx="50" cy="44" rx="38" ry="10" fill="#2E7D4F"/>
+    <path d="M17 66 L83 66 L81.6 86 L18.4 86 Z" fill="#CFEFE6" stroke="none"/>
+    <g fill="#FFFFFF" stroke="#9AA3A8" stroke-width="1.5"><circle cx="34" cy="76" r="4"/><circle cx="46" cy="74" r="4"/><circle cx="58" cy="77" r="4"/><circle cx="68" cy="74" r="4"/></g>`,
+
+  actimel: `<rect x="34" y="20" width="32" height="10" rx="3" fill="#C8432B"/>
+    <path d="M36 30 L64 30 C68 38 72 44 72 56 L72 96 C72 101 68 104 63 104 L37 104 C32 104 28 101 28 96 L28 56 C28 44 32 38 36 30 Z" fill="#FFFFFF"/>
+    <path d="M29.5 62 L70.5 62 L70.5 84 L29.5 84 Z" fill="#F7C6D4" stroke="none"/>
+    <circle cx="50" cy="73" r="6" fill="#C8432B" stroke="none"/>`,
+
+  ketchup: `<path d="M44 4 L56 4 L58 14 L42 14 Z" fill="#FFFFFF"/>
+    <rect x="34" y="14" width="32" height="12" rx="3" fill="#FFFFFF"/>
+    <path d="M36 26 L64 26 C74 32 78 42 78 56 L76 98 C76 102 72 104 68 104 L32 104 C28 104 24 102 24 98 L22 56 C22 42 26 32 36 26 Z" fill="#D93A2B"/>
+    <rect x="28" y="56" width="44" height="26" rx="4" fill="#FFFFFF" stroke="none"/>
+    <path d="M42 64 C46 60 54 60 58 64 C58 72 54 76 50 76 C46 76 42 72 42 64 Z" fill="#D93A2B" stroke="none"/>
+    <path d="M50 62 L50 58" stroke="#4CA85A" stroke-width="3" stroke-linecap="round"/>`,
+
+  'lemon juice': `<rect x="42" y="4" width="16" height="10" rx="2" fill="#F7D35C"/>
+    <path d="M43 14 L57 14 L57 28 C66 32 72 38 72 48 L72 98 C72 102 70 104 66 104 L34 104 C30 104 28 102 28 98 L28 48 C28 38 34 32 43 28 Z" fill="#FFF7C2"/>
+    <path d="M36 72 C36 62 44 56 52 56 C62 56 66 62 66 70 C66 80 58 86 50 86 C42 86 36 80 36 72 Z" fill="#F7D35C"/>
+    <path d="M62 58 C66 54 70 54 72 56" fill="none" stroke="#4CA85A" stroke-width="3" stroke-linecap="round"/>
+    <path d="M44 70 L58 70 M51 63 L51 78" stroke="#E3B93A" stroke-width="2" stroke-linecap="round"/>`,
 };
 
 const ICON_ALIASES = {
@@ -142,6 +203,9 @@ const ICON_ALIASES = {
   sponge: 'sponges', 'garbage bags': 'trash bags', 'bin bags': 'trash bags', 'trash bag': 'trash bags',
   detergent: 'laundry detergent', laundry: 'laundry detergent', apple: 'apples', banana: 'bananas',
   tomato: 'tomatoes', 'mineral water': 'water', tea: 'coffee',
+  'iced tea': 'fuze tea', fuzetea: 'fuze tea', cucumbers: 'cucumber', grape: 'grapes', beers: 'beer',
+  'cottage cheese': 'cottage', catchup: 'ketchup', kechup: 'ketchup', 'lemon': 'lemon juice',
+  'protein yoghurt': 'protein yogurt', 'protein yogurts': 'protein yogurt',
 };
 
 const MAGNET_COLORS = ['#2F6BC4', '#B85A12', '#2E7D4F', '#6B4FC4', '#C8432B', '#1E7A80', '#A0447A'];
