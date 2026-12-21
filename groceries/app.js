@@ -458,7 +458,7 @@ function viewSettingsNfc() {
   const canWriteNfc = 'NDEFReader' in window;
   settingsPage('NFC stickers', `
     <p class="note-text">${canWriteNfc
-      ? 'Tap “Write”, then hold a sticker to the back of your phone. Tapping that sticker later opens its spot.'
+      ? 'Tap “Write”, then hold a sticker to the back of your phone. A green ✓ shows once a sticker is written or has been tapped.'
       : 'Writing stickers works in the app on your Android phone. Here you can copy each sticker’s link.'}</p>
     <ul class="nfc-rows">
       ${data.spots.map(s => `<li>
@@ -533,7 +533,18 @@ function render() {
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === nav));
 }
 
-window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+// A spot page opened from outside the app means its NFC sticker works:
+// remember it so Settings › NFC stickers shows a green check.
+let visibleAt = 0;
+function markSticker() {
+  const m = location.hash.match(/^#\/spot\/([^/]+)$/);
+  const spot = m && findSpot(decodeURIComponent(m[1]));
+  if (spot && !spot.sticker) { spot.sticker = true; save(); }
+}
+window.addEventListener('hashchange', () => {
+  if (document.hidden || Date.now() - visibleAt < 2000) markSticker();
+  render(); window.scrollTo(0, 0);
+});
 // Keep multiple open tabs (e.g. one per NFC tap) in sync.
 window.addEventListener('storage', e => { if (e.key === STORE_KEY) { data = load(); render(); } });
 
@@ -551,6 +562,7 @@ document.addEventListener('visibilitychange', () => {
     hiddenAt = Date.now(); hashWhenHidden = location.hash;
     return;
   }
+  visibleAt = Date.now();
   if (!hiddenAt) return;
   const away = Date.now() - hiddenAt;
   hiddenAt = 0;
@@ -561,6 +573,7 @@ document.addEventListener('visibilitychange', () => {
   }, 400);
 });
 
+markSticker(); // opened straight onto a spot page, e.g. by a sticker tap
 render();
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
