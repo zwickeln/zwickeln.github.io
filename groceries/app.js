@@ -459,21 +459,14 @@ function viewSettingsNfc() {
   settingsPage('NFC stickers', `
     <p class="note-text">${canWriteNfc
       ? 'Tap “Write”, then hold a sticker to the back of your phone. A green ✓ shows once a sticker is written or has been tapped.'
-      : 'Writing stickers works in the app on your Android phone. Here you can copy each sticker’s link.'}</p>
+      : 'Writing stickers works in the Fridgy app on your Android phone.'}</p>
     <ul class="nfc-rows">
       ${data.spots.map(s => `<li>
         <span class="dot" style="background:${noteColor(s).pin}"></span>
         <span class="nfc-name">${esc(s.name)}${s.sticker ? `<span class="nfc-ok" title="Sticker written" aria-label="sticker written">${CHECK}</span>` : ''}</span>
         ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write</button>` : ''}
-        <button class="btn small light" data-copy="${s.id}" aria-label="Copy link for ${esc(s.name)}">Copy</button>
       </li>`).join('')}
     </ul>`);
-  $app.querySelectorAll('[data-copy]').forEach(b => {
-    b.onclick = async () => {
-      try { await navigator.clipboard.writeText(spotUrl(b.dataset.copy)); toast('link copied'); }
-      catch { prompt('Copy this link:', spotUrl(b.dataset.copy)); }
-    };
-  });
   $app.querySelectorAll('[data-write]').forEach(b => {
     b.onclick = () => writeSticker(findSpot(b.dataset.write));
   });

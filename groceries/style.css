@@ -64,7 +64,7 @@ a.spot-card:active { transform: scale(.97) rotate(0deg); }
 .back { display: inline-block; margin: 6px 0 4px; padding: 8px 4px; color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; }
 .nfc-rows { list-style: none; margin: 0; padding: 0; }
 .nfc-rows li { display: flex; align-items: center; gap: 8px; min-height: 58px; border-bottom: 1px solid var(--line); }
-.nfc-rows .btn { white-space: nowrap; }
+.nfc-rows .btn { white-space: nowrap; margin-left: auto; min-width: 84px; justify-content: center; }
 .nfc-ok { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 8px; border-radius: 50%; background: #2E9E5B; color: #fff; vertical-align: middle; }
 .nfc-ok svg { width: 15px; height: 15px; }
 .nfc-rows .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
