@@ -225,10 +225,16 @@ const ICONS = {
   cookies: `<circle cx="50" cy="60" r="38" fill="#D9A15C"/>
     <g fill="#5A3318" stroke="none"><circle cx="34" cy="46" r="5"/><circle cx="58" cy="40" r="4.5"/><circle cx="66" cy="62" r="5"/><circle cx="44" cy="70" r="5"/><circle cx="30" cy="66" r="3.5"/><circle cx="56" cy="82" r="4"/><circle cx="72" cy="80" r="3"/></g>`,
 
-  bamba: `<path d="M20 14 L80 14 L76 24 C82 50 82 80 78 96 L82 104 L18 104 L22 96 C18 80 18 50 24 24 Z" fill="#F7D35C"/>
-    <path d="M24 24 L76 24 M22 96 L78 96" stroke-width="2.5"/>
-    <path d="M25 44 L75 44 L76 74 L24 74 Z" fill="#C8432B" stroke="none"/>
-    <g fill="#E8B04A" stroke="#2A2622" stroke-width="2"><rect x="30" y="52" width="16" height="10" rx="5" transform="rotate(-12 38 57)"/><rect x="50" y="54" width="18" height="10" rx="5" transform="rotate(10 59 59)"/></g>`,
+  bamba: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#F08A1C"/>
+    <path d="M20 22 L80 22 M18 94 L82 94" stroke="#C86A10" stroke-width="2.5"/>
+    <path d="M30 34 H70" stroke="#E0322A" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="52" cy="66" r="21" fill="#F7C46A" stroke="#1E3F8F" stroke-width="5"/>
+    <path d="M73 66 A21 21 0 0 1 52 87" fill="none" stroke="#E0322A" stroke-width="5"/>
+    <g fill="#E8A13A" stroke="#2A2622" stroke-width="1.8">
+      <rect x="38" y="56" width="16" height="9" rx="4.5" transform="rotate(-20 46 60)"/>
+      <rect x="51" y="60" width="16" height="9" rx="4.5" transform="rotate(15 59 64)"/>
+      <rect x="41" y="70" width="16" height="9" rx="4.5" transform="rotate(5 49 74)"/>
+    </g>`,
 
   dubonim: `<g fill="#6B3E1E">
       <circle cx="34" cy="30" r="10"/><circle cx="66" cy="30" r="10"/>
