@@ -3,11 +3,16 @@
 // Items without a drawing get a plain colored magnet with their initial.
 
 const ICONS = {
-  milk: `<rect x="43" y="4" width="14" height="11" rx="2" fill="#2F6BC4"/>
-    <path d="M24 40 L36 14 L64 14 L76 40 Z" fill="#E4EAF3"/>
+  milk: `<path d="M24 40 L36 14 L64 14 L76 40 Z" fill="#E4EAF3"/>
+    <rect x="43" y="4" width="14" height="11" rx="2" fill="#FFFFFF"/>
     <rect x="24" y="40" width="52" height="64" rx="3" fill="#FFFFFF"/>
-    <rect x="25.5" y="58" width="49" height="26" fill="#2F6BC4" stroke="none"/>
-    <text x="50" y="76" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="12" fill="#FFFFFF" stroke="none">MILK</text>`,
+    <g fill="#2F6BC4" stroke="none" opacity=".85">
+      <rect x="26" y="42" width="8" height="8"/><rect x="42" y="42" width="8" height="8"/><rect x="58" y="42" width="8" height="8"/>
+      <rect x="34" y="50" width="8" height="8"/><rect x="50" y="50" width="8" height="8"/><rect x="66" y="50" width="8" height="8"/>
+      <rect x="26" y="58" width="8" height="8"/><rect x="42" y="58" width="8" height="8"/><rect x="58" y="58" width="8" height="8"/>
+    </g>
+    <rect x="30" y="72" width="40" height="22" rx="4" fill="#FFFFFF" stroke="#2F6BC4" stroke-width="2.5"/>
+    <text x="50" y="88" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" fill="#2F6BC4" stroke="none">3%</text>`,
 
   eggs: `<path d="M50 14 C70 14 82 48 82 70 C82 90 68 104 50 104 C32 104 18 90 18 70 C18 48 30 14 50 14 Z" fill="#FBEBD3"/>
     <ellipse cx="37" cy="48" rx="6" ry="11" fill="#FFFFFF" stroke="none" transform="rotate(20 37 48)"/>`,
@@ -87,11 +92,11 @@ const ICONS = {
     <circle cx="50" cy="22" r="7" fill="#FFFFFF"/>
     <circle cx="68" cy="34" r="10" fill="#FFFFFF"/>`,
 
-  shampoo: `<rect x="36" y="6" width="28" height="16" rx="4" fill="#2A2622"/>
-    <rect x="41" y="22" width="18" height="14" fill="#8C6BD8"/>
-    <rect x="26" y="36" width="48" height="68" rx="13" fill="#8C6BD8"/>
-    <rect x="34" y="56" width="32" height="30" rx="4" fill="#FFFFFF"/>
-    <path d="M40 66 H60 M40 75 H54" stroke="#8C6BD8" stroke-width="3" stroke-linecap="round"/>`,
+  shampoo: `<rect x="36" y="6" width="28" height="18" rx="4" fill="#FFFFFF"/>
+    <path d="M30 24 L70 24 C76 24 80 28 80 34 L78 98 C78 102 74 104 70 104 L30 104 C26 104 22 102 22 98 L20 34 C20 28 24 24 30 24 Z" fill="#1E3F8F"/>
+    <rect x="28" y="40" width="44" height="12" rx="3" fill="#FFFFFF" stroke="none"/>
+    <path d="M26 72 C40 62 60 82 74 70 L74 92 L26 92 Z" fill="#2E9E5B" stroke="none"/>
+    <path d="M30 58 C30 64 34 66 38 66" fill="none" stroke="#7FB2EA" stroke-width="3" stroke-linecap="round"/>`,
 
   'dish soap': `<path d="M48 20 L48 8 L64 8" fill="none" stroke-width="4" stroke-linecap="round"/>
     <rect x="40" y="18" width="20" height="16" rx="3" fill="#FFFFFF"/>
@@ -135,23 +140,23 @@ const ICONS = {
     <rect x="29.5" y="56" width="41" height="22" fill="#2F6BC4" stroke="none"/>
     <path d="M30 88 H70 M30 46 H70" stroke="#A9D3EE" stroke-width="2.5"/>`,
 
-  'protein yogurt': `<path d="M18 30 L82 30 L72 102 L28 102 Z" fill="#FFFFFF"/>
-    <path d="M21 50 L79 50 L75.2 80 L24.8 80 Z" fill="#2E3A59" stroke="none"/>
-    <text x="50" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" fill="#FFFFFF" stroke="none">PRO</text>
-    <ellipse cx="50" cy="30" rx="34" ry="9" fill="#9FC2DF"/>`,
+  'protein yogurt': `<path d="M18 30 L82 30 L72 102 L28 102 Z" fill="#1E1E1E"/>
+    <ellipse cx="50" cy="30" rx="34" ry="9" fill="#E8C66A"/>
+    <text x="50" y="74" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="19" fill="#E8C66A" stroke="none">PRO</text>
+    <path d="M30 84 H70" stroke="#E8C66A" stroke-width="2.5" stroke-linecap="round"/>`,
 
   beer: `<rect x="42" y="4" width="16" height="8" rx="2" fill="#E3B93A"/>
-    <path d="M43 12 L57 12 L57 32 C57 38 70 42 70 54 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 54 C30 42 43 38 43 32 Z" fill="#8A4B12"/>
-    <path d="M31.5 60 L68.5 60 L68.5 84 L31.5 84 Z" fill="#F4E6C4" stroke="none"/>
-    <circle cx="50" cy="72" r="7" fill="#C8432B" stroke="none"/>
-    <path d="M37 46 L37 96" stroke="#B5763A" stroke-width="3" stroke-linecap="round"/>`,
+    <path d="M43 12 L57 12 L57 32 C57 38 70 42 70 54 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 54 C30 42 43 38 43 32 Z" fill="#5A2A14"/>
+    <path d="M31.5 58 L68.5 58 L68.5 88 L31.5 88 Z" fill="#B3262E" stroke="none"/>
+    <path d="M50 62 L53 70 L61 70 L55 75 L57 83 L50 78 L43 83 L45 75 L39 70 L47 70 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M44 18 L44 30" stroke="#E3B93A" stroke-width="3" stroke-linecap="round"/>`,
 
-  'fuze tea': `<rect x="39" y="4" width="22" height="10" rx="2" fill="#2E7D4F"/>
-    <path d="M41 14 L59 14 L60 24 C68 28 72 32 72 40 L72 98 C72 102 70 104 66 104 L34 104 C30 104 28 102 28 98 L28 40 C28 32 32 28 40 24 Z" fill="#E8A04A"/>
-    <rect x="29.5" y="52" width="41" height="34" fill="#FFF3D6" stroke="none"/>
-    <circle cx="44" cy="69" r="8" fill="#F4A07A" stroke="#2A2622" stroke-width="2"/>
-    <path d="M52 64 C58 58 64 60 66 62 C62 68 56 68 52 64 Z" fill="#4CA85A" stroke-width="2"/>
-    <text x="50" y="98" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="10" fill="#FFFFFF" stroke="none">TEA</text>`,
+  'fuze tea': `<rect x="40" y="2" width="20" height="10" rx="2" fill="#2E9E5B"/>
+    <path d="M41 12 L59 12 L60 22 C68 26 72 30 72 38 L72 100 C72 103 70 105 66 105 L34 105 C30 105 28 103 28 100 L28 38 C28 30 32 26 40 22 Z" fill="#F08A1C"/>
+    <path d="M29.5 52 L70.5 52 L70.5 80 L29.5 80 Z" fill="#2E9E5B" stroke="none"/>
+    <circle cx="44" cy="66" r="8" fill="#F4A07A" stroke="#2A2622" stroke-width="2"/>
+    <path d="M52 62 C58 56 64 58 66 60 C62 66 56 66 52 62 Z" fill="#8ED07A" stroke-width="2"/>
+    <path d="M34 34 C34 30 36 28 40 28" fill="none" stroke="#FFC27A" stroke-width="3" stroke-linecap="round"/>`,
 
   cucumber: `<path d="M22 92 C12 82 18 66 34 50 L58 26 C70 14 86 16 90 22 C96 30 90 44 78 56 L54 80 C40 94 30 100 22 92 Z" fill="#4CA85A"/>
     <path d="M30 80 C40 70 60 46 80 28" fill="none" stroke="#8ED07A" stroke-width="3" stroke-linecap="round"/>
@@ -168,15 +173,18 @@ const ICONS = {
     </g>
     <circle cx="31" cy="31" r="3" fill="#FFFFFF" opacity=".6" stroke="none"/>`,
 
-  'white cheese': `<path d="M16 46 L84 46 L80 100 L20 100 Z" fill="#FFFFFF"/>
-    <rect x="12" y="36" width="76" height="12" rx="4" fill="#2F6BC4"/>
-    <path d="M19 62 L81 62 L79.8 82 L20.2 82 Z" fill="#DCE8FF" stroke="none"/>
-    <text x="50" y="77" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" fill="#2F6BC4" stroke="none">5%</text>`,
+  'white cheese': `<path d="M16 46 L84 46 L80 100 L20 100 Z" fill="#2F6BC4"/>
+    <rect x="12" y="36" width="76" height="12" rx="4" fill="#FFFFFF"/>
+    <path d="M19 60 C34 54 66 66 81 58 L80 72 C64 80 36 68 20 74 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M22 88 C36 82 64 92 78 86" fill="none" stroke="#7FB2EA" stroke-width="3" stroke-linecap="round"/>
+    <text x="50" y="70" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" fill="#2F6BC4" stroke="none">5%</text>`,
 
-  cottage: `<path d="M14 48 L86 48 L82 98 C82 102 78 104 74 104 L26 104 C22 104 18 102 18 98 Z" fill="#FFFFFF"/>
-    <ellipse cx="50" cy="44" rx="38" ry="10" fill="#2E7D4F"/>
-    <path d="M17 66 L83 66 L81.6 86 L18.4 86 Z" fill="#CFEFE6" stroke="none"/>
-    <g fill="#FFFFFF" stroke="#9AA3A8" stroke-width="1.5"><circle cx="34" cy="76" r="4"/><circle cx="46" cy="74" r="4"/><circle cx="58" cy="77" r="4"/><circle cx="68" cy="74" r="4"/></g>`,
+  cottage: `<path d="M16 46 L84 46 L80 100 L20 100 Z" fill="#FFFFFF"/>
+    <rect x="12" y="36" width="76" height="12" rx="4" fill="#FFFFFF"/>
+    <path d="M18 76 C34 70 66 82 82 74 L81 88 C66 96 34 84 19 90 Z" fill="#2E7D4F" stroke="none"/>
+    <path d="M19 60 L81 60" stroke="#2F6BC4" stroke-width="4"/>
+    <ellipse cx="50" cy="68" rx="12" ry="6" fill="#2F6BC4" stroke="none"/>
+    <path d="M44 68 H56" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>`,
 
   actimel: `<rect x="34" y="20" width="32" height="10" rx="3" fill="#C8432B"/>
     <path d="M36 30 L64 30 C68 38 72 44 72 56 L72 96 C72 101 68 104 63 104 L37 104 C32 104 28 101 28 96 L28 56 C28 44 32 38 36 30 Z" fill="#FFFFFF"/>
@@ -271,10 +279,13 @@ const ICONS = {
     <ellipse cx="34" cy="52" rx="5" ry="9" fill="#FFFFFF" opacity=".55" stroke="none" transform="rotate(25 34 52)"/>
     <g fill="#D9731A" stroke="none"><circle cx="60" cy="70" r="1.6"/><circle cx="66" cy="58" r="1.6"/><circle cx="52" cy="82" r="1.6"/><circle cx="40" cy="74" r="1.6"/></g>`,
 
-  'wet wipes': `<rect x="8" y="36" width="84" height="58" rx="14" fill="#9FD3F0"/>
-    <rect x="30" y="30" width="40" height="18" rx="7" fill="#FFFFFF"/>
-    <path d="M38 38 C44 34 56 42 62 38" fill="none" stroke="#9AA3A8" stroke-width="2.5" stroke-linecap="round"/>
-    <circle cx="30" cy="72" r="7" fill="#FFFFFF" stroke="none"/><circle cx="50" cy="76" r="5" fill="#FFFFFF" stroke="none"/><circle cx="68" cy="70" r="6" fill="#FFFFFF" stroke="none"/>`,
+  'wet wipes': `<rect x="8" y="34" width="84" height="62" rx="12" fill="#2F6BC4"/>
+    <path d="M10 76 C30 66 60 86 90 72 L90 84 C90 90 86 96 80 96 L20 96 C14 96 10 90 10 84 Z" fill="#4CA85A" stroke="none"/>
+    <rect x="30" y="28" width="40" height="18" rx="7" fill="#FFFFFF"/>
+    <path d="M38 36 C44 32 56 40 62 36" fill="none" stroke="#9AA3A8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="50" cy="62" r="10" fill="#FBEBD3" stroke-width="2"/>
+    <circle cx="47" cy="61" r="1.4" fill="#2A2622" stroke="none"/><circle cx="53" cy="61" r="1.4" fill="#2A2622" stroke="none"/>
+    <path d="M47 65 C49 67 51 67 53 65" fill="none" stroke-width="1.6" stroke-linecap="round"/>`,
 
   'cold cups': `<path d="M20 20 L80 20 L72 100 L28 100 Z" fill="#E8F4FB" opacity=".9"/>
     <path d="M22 34 L78 34 M24 48 L76 48" stroke="#9FC2DF" stroke-width="2.5"/>
@@ -287,11 +298,12 @@ const ICONS = {
     <rect x="16" y="18" width="68" height="12" rx="4" fill="#3C4248"/>
     <path d="M38 12 C34 6 42 4 38 -2 M58 12 C54 6 62 4 58 -2" fill="none" stroke="#9AA3A8" stroke-width="3" stroke-linecap="round"/>`,
 
-  deodorant: `<rect x="32" y="8" width="36" height="20" rx="8" fill="#9FC2DF"/>
-    <rect x="30" y="26" width="40" height="8" rx="2" fill="#E4EAF3"/>
-    <path d="M30 34 L70 34 L72 98 C72 102 68 104 64 104 L36 104 C32 104 28 102 28 98 Z" fill="#2F6BC4"/>
-    <path d="M29.5 56 L70.6 56 L71.2 80 L28.8 80 Z" fill="#FFFFFF" stroke="none"/>
-    <path d="M40 68 C44 62 48 74 52 68 C56 62 60 74 62 68" fill="none" stroke="#2F6BC4" stroke-width="3" stroke-linecap="round"/>`,
+  deodorant: `<rect x="36" y="4" width="28" height="20" rx="4" fill="#4A5056"/>
+    <rect x="34" y="22" width="32" height="6" rx="2" fill="#2A2622"/>
+    <rect x="32" y="28" width="36" height="76" rx="6" fill="#9AA3A8"/>
+    <path d="M38 34 V98" stroke="#DCE3E8" stroke-width="5" stroke-linecap="round"/>
+    <rect x="44" y="50" width="18" height="34" rx="2" fill="#4A5056" stroke="none"/>
+    <path d="M48 58 H58 M48 66 H58" stroke="#DCE3E8" stroke-width="2" stroke-linecap="round"/>`,
 
   mouthwash: `<rect x="36" y="6" width="28" height="16" rx="3" fill="#FFFFFF"/>
     <path d="M36 14 H64" stroke-width="2"/>
@@ -327,21 +339,22 @@ const ICONS = {
     <g fill="#5A3318" stroke="none"><circle cx="43" cy="62" r="2.2"/><circle cx="56" cy="68" r="2.2"/><circle cx="44" cy="75" r="2"/></g>
     <path d="M30 34 H68" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>`,
 
-  apropo: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#2E9E5B"/>
-    <path d="M20 22 L80 22 M18 94 L82 94" stroke="#1F7A44" stroke-width="2.5"/>
-    <path d="M30 34 H70" stroke="#F7D35C" stroke-width="7" stroke-linecap="round"/>
-    <circle cx="50" cy="66" r="22" fill="#FFF3C4" stroke="none"/>
+  apropo: `<path d="M16 10 L84 10 L80 22 C86 48 86 78 82 94 L86 106 L14 106 L18 94 C14 78 14 48 20 22 Z" fill="#E07A1C"/>
+    <path d="M20 22 L80 22 M18 94 L82 94" stroke="#B5600F" stroke-width="2.5"/>
+    <path d="M24 30 L76 26 L76 46 L24 50 Z" fill="#4A2A14" stroke="none"/>
+    <path d="M32 40 H68" stroke="#F7D35C" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="52" cy="72" r="17" fill="#FFFFFF" stroke="none" opacity=".85"/>
     <g fill="#F2B640" stroke="#2A2622" stroke-width="2" stroke-linejoin="round">
-      <path d="M36 54 L48 60 L36 66 Z"/><path d="M52 52 L64 58 L52 64 Z"/><path d="M42 70 L54 76 L42 82 Z"/><path d="M56 68 L66 76 L54 80 Z"/>
+      <path d="M40 64 L52 69 L40 74 Z"/><path d="M52 60 L64 66 L52 70 Z"/><path d="M46 76 L58 80 L46 86 Z"/>
     </g>`,
 
-  milka: `<path d="M6 40 L94 40 L94 80 L6 80 Z" fill="#8A6FC9"/>
-    <path d="M6 40 L22 40 L22 80 L6 80 Z M78 40 L94 40 L94 80 L78 80 Z" fill="#C9D3DA"/>
-    <path d="M22 40 V80 M78 40 V80" stroke-width="2.5"/>
-    <path d="M30 70 C34 56 46 52 50 60 C54 52 66 56 70 70" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
-    <path d="M30 50 H70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-    <g transform="rotate(-10 72 88)"><rect x="58" y="80" width="30" height="18" rx="2" fill="#6B3E1E"/>
-      <path d="M68 80 V98 M78 80 V98 M58 89 H88" stroke="#4A2812" stroke-width="2"/></g>`,
+  milka: `<path d="M4 38 L96 38 L96 82 L4 82 Z" fill="#B7A6E3"/>
+    <path d="M4 38 L18 38 L18 82 L4 82 Z M82 38 L96 38 L96 82 L82 82 Z" fill="#8A6FC9"/>
+    <path d="M18 38 V82 M82 38 V82" stroke-width="2.5"/>
+    <rect x="26" y="44" width="28" height="12" rx="6" fill="#FFFFFF" stroke="none"/>
+    <path d="M30 76 C34 66 40 64 44 70 C48 64 56 64 60 72" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <g transform="rotate(-10 70 66)"><rect x="60" y="56" width="20" height="16" rx="2" fill="#6B3E1E"/>
+      <path d="M70 56 V72 M60 64 H80" stroke="#4A2812" stroke-width="2"/></g>`,
 
   hummus: `<path d="M12 56 L88 56 L82 96 C82 100 78 102 74 102 L26 102 C22 102 18 100 18 96 Z" fill="#FFFFFF"/>
     <path d="M14.5 64 L85.5 64 L83.4 80 L16.6 80 Z" fill="#E8C690" stroke="none"/>
