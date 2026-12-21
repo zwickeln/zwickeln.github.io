@@ -120,11 +120,11 @@ const ICONS = {
     <path d="M50 34 C40 24 16 28 16 58 C16 86 36 104 50 98 C64 104 84 86 84 58 C84 28 60 24 50 34 Z" fill="#D94B3D"/>
     <ellipse cx="32" cy="54" rx="5" ry="10" fill="#FFFFFF" opacity=".7" stroke="none" transform="rotate(15 32 54)"/>`,
 
-  bananas: `<path d="M26 30 L24 12 C24 8 34 8 35 12 L42 28 Z" fill="#7A6A2E"/>
-    <path d="M20 30 C4 70 30 108 78 104 C86 104 92 100 96 94 C96 88 92 84 86 86 C80 87 74 86 68 84 C54 78 46 58 46 30 C44 22 22 22 20 30 Z" fill="#F7D35C"/>
-    <path d="M27 40 C24 70 46 94 80 98" fill="none" stroke="#E3B93A" stroke-width="4" stroke-linecap="round"/>
-    <path d="M94 88 C98 90 98 94 96 94" fill="#5A4A22" stroke-width="2"/>
-    <path d="M38 42 C40 62 50 76 66 84" fill="none" stroke="#FFF3B0" stroke-width="4" stroke-linecap="round"/>`,
+  bananas: `<path d="M25 29 L23 12 C23 8 33 8 34 12 L39 27 Z" fill="#7A6A2E"/>
+    <path d="M21 29 C7 67 32 104 77 101 C85 101 91 98 95 93 C95 87 91 83 85 85 C79 86 73 85 67 83 C50 77 40 56 41 28 C39 22 23 22 21 29 Z" fill="#F7D35C"/>
+    <path d="M27 38 C25 67 45 91 78 95" fill="none" stroke="#E3B93A" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M93 87 C97 89 97 93 95 93" fill="#5A4A22" stroke-width="2"/>
+    <path d="M36 42 C38 60 48 74 64 81" fill="none" stroke="#FFF3B0" stroke-width="3.5" stroke-linecap="round"/>`,
 
   tomatoes: `<path d="M50 34 C76 34 86 52 86 68 C86 88 70 102 50 102 C30 102 14 88 14 68 C14 52 24 34 50 34 Z" fill="#E04848"/>
     <path d="M50 42 L40 30 L50 34 L58 26 L56 36 L68 36 L54 42 L50 50 L46 42 L32 40 Z" fill="#4CA85A" stroke-width="2.5"/>
