@@ -193,6 +193,84 @@ const ICONS = {
     <path d="M36 72 C36 62 44 56 52 56 C62 56 66 62 66 70 C66 80 58 86 50 86 C42 86 36 80 36 72 Z" fill="#F7D35C"/>
     <path d="M62 58 C66 54 70 54 72 56" fill="none" stroke="#4CA85A" stroke-width="3" stroke-linecap="round"/>
     <path d="M44 70 L58 70 M51 63 L51 78" stroke="#E3B93A" stroke-width="2" stroke-linecap="round"/>`,
+
+  tuna: `<path d="M14 54 L14 82 A36 12 0 0 0 86 82 L86 54" fill="#C9D3DA"/>
+    <path d="M15.5 60 L84.5 60 L84.5 78 C70 86 30 86 15.5 78 Z" fill="#2F6BC4" stroke="none"/>
+    <ellipse cx="50" cy="54" rx="36" ry="12" fill="#E4EAF3"/>
+    <ellipse cx="50" cy="54" rx="26" ry="7" fill="none" stroke-width="2"/>
+    <path d="M36 70 C42 64 54 64 60 70 C54 76 42 76 36 70 Z M60 70 L66 65 L66 75 Z" fill="#FFFFFF" stroke="none"/>`,
+
+  olives: `<rect x="26" y="14" width="48" height="14" rx="3" fill="#2E7D4F"/>
+    <path d="M24 28 L76 28 C82 34 84 40 84 48 L84 98 C84 102 80 104 76 104 L24 104 C20 104 16 102 16 98 L16 48 C16 40 18 34 24 28 Z" fill="#E6EFD8"/>
+    <g fill="#4C6B2A"><ellipse cx="34" cy="56" rx="9" ry="7"/><ellipse cx="58" cy="52" rx="9" ry="7"/><ellipse cx="46" cy="72" rx="9" ry="7"/><ellipse cx="68" cy="76" rx="9" ry="7"/><ellipse cx="32" cy="88" rx="9" ry="7"/><ellipse cx="56" cy="92" rx="9" ry="7"/></g>
+    <g fill="#C8432B" stroke="none"><circle cx="34" cy="56" r="2.5"/><circle cx="58" cy="52" r="2.5"/><circle cx="46" cy="72" r="2.5"/><circle cx="68" cy="76" r="2.5"/><circle cx="32" cy="88" r="2.5"/><circle cx="56" cy="92" r="2.5"/></g>`,
+
+  corn: `<path d="M18 30 L18 92 A32 10 0 0 0 82 92 L82 30" fill="#C9D3DA"/>
+    <path d="M19.5 40 L80.5 40 L80.5 84 C66 92 34 92 19.5 84 Z" fill="#2E7D4F" stroke="none"/>
+    <ellipse cx="50" cy="30" rx="32" ry="10" fill="#E4EAF3"/>
+    <path d="M50 46 C60 50 62 70 50 82 C38 70 40 50 50 46 Z" fill="#F7D35C" stroke-width="2"/>
+    <path d="M46 56 H54 M45 64 H55 M46 72 H54" stroke="#D9A21A" stroke-width="2"/>`,
+
+  'chocolate waffle': `<rect x="8" y="34" width="84" height="48" rx="6" fill="#6B3E1E"/>
+    <path d="M8 46 L92 46 M8 58 L92 58 M8 70 L92 70" stroke="#4A2812" stroke-width="2"/>
+    <path d="M22 34 V82 M36 34 V82 M50 34 V82 M64 34 V82 M78 34 V82" stroke="#4A2812" stroke-width="2"/>
+    <path d="M8 40 L8 28 L92 28 L92 40" fill="#E8C690"/>
+    <path d="M8 76 L8 88 L92 88 L92 76" fill="#E8C690"/>`,
+
+  cookies: `<circle cx="50" cy="60" r="38" fill="#D9A15C"/>
+    <g fill="#5A3318" stroke="none"><circle cx="34" cy="46" r="5"/><circle cx="58" cy="40" r="4.5"/><circle cx="66" cy="62" r="5"/><circle cx="44" cy="70" r="5"/><circle cx="30" cy="66" r="3.5"/><circle cx="56" cy="82" r="4"/><circle cx="72" cy="80" r="3"/></g>`,
+
+  bamba: `<path d="M20 14 L80 14 L76 24 C82 50 82 80 78 96 L82 104 L18 104 L22 96 C18 80 18 50 24 24 Z" fill="#F7D35C"/>
+    <path d="M24 24 L76 24 M22 96 L78 96" stroke-width="2.5"/>
+    <path d="M25 44 L75 44 L76 74 L24 74 Z" fill="#C8432B" stroke="none"/>
+    <g fill="#E8B04A" stroke="#2A2622" stroke-width="2"><rect x="30" y="52" width="16" height="10" rx="5" transform="rotate(-12 38 57)"/><rect x="50" y="54" width="18" height="10" rx="5" transform="rotate(10 59 59)"/></g>`,
+
+  dubonim: `<g fill="#6B3E1E">
+      <circle cx="34" cy="30" r="10"/><circle cx="66" cy="30" r="10"/>
+      <circle cx="50" cy="48" r="22"/>
+      <ellipse cx="50" cy="84" rx="26" ry="22"/>
+    </g>
+    <circle cx="42" cy="44" r="3" fill="#2A2622" stroke="none"/><circle cx="58" cy="44" r="3" fill="#2A2622" stroke="none"/>
+    <ellipse cx="50" cy="55" rx="7" ry="5" fill="#B5763A" stroke="none"/>
+    <path d="M38 76 C44 70 56 70 62 76" fill="none" stroke="#8A5A30" stroke-width="2.5" stroke-linecap="round"/>`,
+
+  'red wine': `<rect x="43" y="4" width="14" height="18" rx="2" fill="#7A1E2C"/>
+    <path d="M43 22 L57 22 L57 36 C66 40 70 46 70 56 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 56 C30 46 34 40 43 36 Z" fill="#5A1420"/>
+    <rect x="31.5" y="64" width="37" height="26" fill="#F4E6C4" stroke="none"/>
+    <path d="M42 72 L58 72 M44 80 L56 80" stroke="#7A1E2C" stroke-width="2.5" stroke-linecap="round"/>`,
+
+  'white wine': `<rect x="43" y="4" width="14" height="18" rx="2" fill="#E3B93A"/>
+    <path d="M43 22 L57 22 L57 36 C66 40 70 46 70 56 L70 100 C70 103 68 105 65 105 L35 105 C32 105 30 103 30 100 L30 56 C30 46 34 40 43 36 Z" fill="#E9E38A"/>
+    <rect x="31.5" y="64" width="37" height="26" fill="#FFFFFF" stroke="none"/>
+    <path d="M42 72 L58 72 M44 80 L56 80" stroke="#B89A1E" stroke-width="2.5" stroke-linecap="round"/>`,
+
+  'paper towel': `<path d="M24 22 L24 96 A26 8 0 0 0 76 96 L76 22" fill="#FFFFFF"/>
+    <ellipse cx="50" cy="22" rx="26" ry="8" fill="#F2F4F6"/>
+    <ellipse cx="50" cy="22" rx="8" ry="3" fill="#B5A68E"/>
+    <path d="M76 40 L92 44 L92 100 L76 96" fill="#FFFFFF"/>
+    <path d="M24 50 C40 54 60 54 76 50 M24 74 C40 78 60 78 76 74" fill="none" stroke="#9FC2DF" stroke-width="2"/>`,
+
+  orange: `<circle cx="50" cy="64" r="36" fill="#F28C28"/>
+    <path d="M50 28 L52 18" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 22 C60 12 72 14 76 18 C70 26 60 28 52 22 Z" fill="#4CA85A"/>
+    <ellipse cx="34" cy="52" rx="5" ry="9" fill="#FFFFFF" opacity=".55" stroke="none" transform="rotate(25 34 52)"/>
+    <g fill="#D9731A" stroke="none"><circle cx="60" cy="70" r="1.6"/><circle cx="66" cy="58" r="1.6"/><circle cx="52" cy="82" r="1.6"/><circle cx="40" cy="74" r="1.6"/></g>`,
+
+  'wet wipes': `<rect x="8" y="36" width="84" height="58" rx="14" fill="#9FD3F0"/>
+    <rect x="30" y="30" width="40" height="18" rx="7" fill="#FFFFFF"/>
+    <path d="M38 38 C44 34 56 42 62 38" fill="none" stroke="#9AA3A8" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="30" cy="72" r="7" fill="#FFFFFF" stroke="none"/><circle cx="50" cy="76" r="5" fill="#FFFFFF" stroke="none"/><circle cx="68" cy="70" r="6" fill="#FFFFFF" stroke="none"/>`,
+
+  'cold cups': `<path d="M20 20 L80 20 L72 100 L28 100 Z" fill="#E8F4FB" opacity=".9"/>
+    <path d="M22 34 L78 34 M24 48 L76 48" stroke="#9FC2DF" stroke-width="2.5"/>
+    <path d="M30 64 L70 64 L67 96 L33 96 Z" fill="#9FD3F0" stroke="none" opacity=".7"/>
+    <rect x="34" y="60" width="12" height="10" rx="2" fill="#FFFFFF" stroke="#9FC2DF" stroke-width="2" transform="rotate(12 40 65)"/>
+    <ellipse cx="50" cy="20" rx="30" ry="6" fill="#FFFFFF"/>`,
+
+  'hot cups': `<path d="M20 28 L80 28 L72 102 L28 102 Z" fill="#FFFFFF"/>
+    <path d="M22.5 50 L77.5 50 L74.8 76 L25.2 76 Z" fill="#B5763A" stroke="none"/>
+    <rect x="16" y="18" width="68" height="12" rx="4" fill="#3C4248"/>
+    <path d="M38 12 C34 6 42 4 38 -2 M58 12 C54 6 62 4 58 -2" fill="none" stroke="#9AA3A8" stroke-width="3" stroke-linecap="round"/>`,
 };
 
 const ICON_ALIASES = {
@@ -206,6 +284,10 @@ const ICON_ALIASES = {
   'iced tea': 'fuze tea', fuzetea: 'fuze tea', cucumbers: 'cucumber', grape: 'grapes', beers: 'beer',
   'cottage cheese': 'cottage', catchup: 'ketchup', kechup: 'ketchup', 'lemon': 'lemon juice',
   'protein yoghurt': 'protein yogurt', 'protein yogurts': 'protein yogurt',
+  'tuna can': 'tuna', olive: 'olives', 'chocolate waffles': 'chocolate waffle', waffles: 'chocolate waffle', waffle: 'chocolate waffle',
+  cookie: 'cookies', 'red wines': 'red wine', 'white wines': 'white wine', 'paper towels': 'paper towel',
+  oranges: 'orange', 'wet wipe': 'wet wipes', wipes: 'wet wipes', 'cold cup': 'cold cups', 'hot cup': 'hot cups',
+  'dish soup': 'dish soap',
 };
 
 const MAGNET_COLORS = ['#2F6BC4', '#B85A12', '#2E7D4F', '#6B4FC4', '#C8432B', '#1E7A80', '#A0447A'];
