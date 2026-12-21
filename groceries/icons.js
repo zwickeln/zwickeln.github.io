@@ -299,6 +299,23 @@ const ICONS = {
     <path d="M23.5 58 L76.5 58 L76.5 84 L23.5 84 Z" fill="#FFFFFF" stroke="none"/>
     <path d="M40 66 C40 62 46 62 50 66 C54 62 60 62 60 66 C60 74 56 78 52 78 L48 78 C44 78 40 74 40 66 Z" fill="#E4F7F4" stroke="#1E7A80" stroke-width="2.2"/>
     <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#B5ECE4" stroke-width="3" stroke-linecap="round"/>`,
+
+  softener: `<rect x="56" y="8" width="20" height="12" rx="3" fill="#6B4FC4"/>
+    <path d="M30 34 L30 24 C30 18 34 16 40 16 L46 16 C52 16 54 20 54 26 L54 34" fill="none" stroke-width="8" stroke-linecap="round"/>
+    <path d="M30 34 L30 24 C30 18 34 16 40 16 L46 16 C52 16 54 20 54 26 L54 34" fill="none" stroke="#C9B8F2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M20 34 L56 34 L58 20 L74 20 L80 34 C84 38 86 44 86 50 L86 98 C86 102 82 104 78 104 L22 104 C18 104 14 102 14 98 L14 44 C14 38 16 34 20 34 Z" fill="#B9A4EE"/>
+    <path d="M22 58 L78 58 L78 88 L22 88 Z" fill="#FFFFFF" stroke="none" rx="4"/>
+    <path d="M50 64 C56 64 62 68 62 74 C62 80 56 84 50 84 C44 84 38 80 38 74 C38 68 44 64 50 64 Z" fill="#F7C6D4" stroke-width="2"/>
+    <path d="M44 72 C46 68 54 68 56 72 M46 78 C48 76 52 76 54 78" fill="none" stroke="#D63A5E" stroke-width="2" stroke-linecap="round"/>`,
+
+  'toilet cleaner': `<path d="M42 4 L58 4 L58 14 L42 14 Z" fill="#1E7A80"/>
+    <path d="M58 6 C70 6 80 10 86 18 L80 22 C76 16 68 13 58 12" fill="#1E7A80"/>
+    <path d="M40 14 L60 14 L62 30 C72 36 76 46 76 58 L76 98 C76 102 72 104 68 104 L32 104 C28 104 24 102 24 98 L24 58 C24 46 28 36 38 30 Z" fill="#3FA9D9"/>
+    <path d="M25.5 62 L74.5 62 L74.5 90 L25.5 90 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M38 70 L62 70 L58 80 C56 84 44 84 42 80 Z" fill="#E4EAF3" stroke-width="2"/>
+    <path d="M36 70 H64" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M46 84 L54 84 L54 88 L46 88 Z" fill="#E4EAF3" stroke-width="2"/>
+    <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#BDE6F7" stroke-width="3" stroke-linecap="round"/>`,
 };
 
 const ICON_ALIASES = {
@@ -317,6 +334,7 @@ const ICON_ALIASES = {
   oranges: 'orange', 'wet wipe': 'wet wipes', wipes: 'wet wipes', 'cold cup': 'cold cups', 'hot cup': 'hot cups',
   'dish soup': 'dish soap', deodorants: 'deodorant', deo: 'deodorant',
   'mouth wash': 'mouthwash', 'tooth paste': 'toothpaste',
+  'fabric softener': 'softener', conditioner: 'softener', 'toilet cleaners': 'toilet cleaner', 'toilet bowl cleaner': 'toilet cleaner',
 };
 
 const MAGNET_COLORS = ['#2F6BC4', '#B85A12', '#2E7D4F', '#6B4FC4', '#C8432B', '#1E7A80', '#A0447A'];
