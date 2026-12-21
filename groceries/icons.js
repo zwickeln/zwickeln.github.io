@@ -113,12 +113,15 @@ const ICONS = {
     <path d="M38 36 L62 36 C78 50 84 76 78 98 C76 102 72 104 68 104 L32 104 C28 104 24 102 22 98 C16 76 22 50 38 36 Z" fill="#3C4248"/>
     <path d="M34 54 C30 66 30 80 34 92" fill="none" stroke="#7A838B" stroke-width="3" stroke-linecap="round"/>`,
 
-  'laundry detergent': `<path d="M58 40 L58 26 C58 20 62 18 68 18 L74 18 C80 18 82 22 82 28 L82 40" fill="none" stroke-width="9" stroke-linecap="round"/>
-    <path d="M58 40 L58 26 C58 20 62 18 68 18 L74 18 C80 18 82 22 82 28 L82 40" fill="none" stroke="#2F6BC4" stroke-width="3" stroke-linecap="round"/>
-    <rect x="24" y="24" width="22" height="16" rx="3" fill="#2F6BC4"/>
-    <path d="M18 40 L84 40 L84 98 C84 102 82 104 78 104 L24 104 C20 104 18 102 18 98 Z" fill="#5AA9E6"/>
-    <rect x="28" y="56" width="46" height="32" rx="5" fill="#FFFFFF"/>
-    <path d="M34 72 C40 64 46 80 52 72 C58 64 64 80 68 72" fill="none" stroke="#2F6BC4" stroke-width="3" stroke-linecap="round"/>`,
+  'laundry detergent': `<path d="M14 12 L86 12 L82 24 C88 50 88 80 84 94 L88 104 L12 104 L16 94 C12 80 12 50 18 24 Z" fill="#5B2FA8"/>
+    <path d="M18 24 L82 24 M16 94 L84 94" stroke="#3E1F78" stroke-width="2.5"/>
+    <path d="M24 34 C40 28 60 40 76 32" fill="none" stroke="#E0322A" stroke-width="6" stroke-linecap="round"/>
+    <path d="M24 42 C40 36 60 48 76 40" fill="none" stroke="#2E9E5B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 60 C34 54 66 66 82 58 L82 90 L18 90 Z" fill="#9FD3F0" stroke="none"/>
+    <circle cx="62" cy="72" r="11" fill="#FBEBD3" stroke-width="2"/>
+    <path d="M51 70 C52 60 72 60 73 70" fill="#FFFFFF" stroke-width="2"/>
+    <circle cx="59" cy="73" r="1.4" fill="#2A2622" stroke="none"/><circle cx="65" cy="73" r="1.4" fill="#2A2622" stroke="none"/>
+    <rect x="26" y="66" width="20" height="10" rx="3" fill="#FFFFFF" stroke="none"/>`,
 
   apples: `<path d="M50 34 L52 16" fill="none" stroke-width="4" stroke-linecap="round"/>
     <path d="M53 24 C60 14 72 14 74 16 C70 26 60 28 53 24 Z" fill="#4CA85A"/>
@@ -315,22 +318,25 @@ const ICONS = {
     <path d="M40 66 C40 62 46 62 50 66 C54 62 60 62 60 66 C60 74 56 78 52 78 L48 78 C44 78 40 74 40 66 Z" fill="#E4F7F4" stroke="#1E7A80" stroke-width="2.2"/>
     <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#B5ECE4" stroke-width="3" stroke-linecap="round"/>`,
 
-  softener: `<rect x="56" y="8" width="20" height="12" rx="3" fill="#6B4FC4"/>
-    <path d="M30 34 L30 24 C30 18 34 16 40 16 L46 16 C52 16 54 20 54 26 L54 34" fill="none" stroke-width="8" stroke-linecap="round"/>
-    <path d="M30 34 L30 24 C30 18 34 16 40 16 L46 16 C52 16 54 20 54 26 L54 34" fill="none" stroke="#C9B8F2" stroke-width="3" stroke-linecap="round"/>
-    <path d="M20 34 L56 34 L58 20 L74 20 L80 34 C84 38 86 44 86 50 L86 98 C86 102 82 104 78 104 L22 104 C18 104 14 102 14 98 L14 44 C14 38 16 34 20 34 Z" fill="#B9A4EE"/>
-    <path d="M22 58 L78 58 L78 88 L22 88 Z" fill="#FFFFFF" stroke="none" rx="4"/>
-    <path d="M50 64 C56 64 62 68 62 74 C62 80 56 84 50 84 C44 84 38 80 38 74 C38 68 44 64 50 64 Z" fill="#F7C6D4" stroke-width="2"/>
-    <path d="M44 72 C46 68 54 68 56 72 M46 78 C48 76 52 76 54 78" fill="none" stroke="#D63A5E" stroke-width="2" stroke-linecap="round"/>`,
+  softener: `<rect x="40" y="2" width="20" height="12" rx="3" fill="#1E4F9E"/>
+    <path d="M42 14 L58 14 L58 22 C66 26 70 32 70 40 L70 100 C70 103 68 105 64 105 L36 105 C32 105 30 103 30 100 L30 40 C30 32 34 26 42 22 Z" fill="#3FA9D9"/>
+    <path d="M31.5 46 L68.5 46 L68.5 92 L31.5 92 Z" fill="#7FCBEE" stroke="none"/>
+    <g fill="#1E6FC4" stroke="#FFFFFF" stroke-width="1.5">
+      <ellipse cx="50" cy="58" rx="5" ry="9"/><ellipse cx="50" cy="58" rx="5" ry="9" transform="rotate(72 50 66)"/>
+      <ellipse cx="50" cy="58" rx="5" ry="9" transform="rotate(144 50 66)"/><ellipse cx="50" cy="58" rx="5" ry="9" transform="rotate(216 50 66)"/>
+      <ellipse cx="50" cy="58" rx="5" ry="9" transform="rotate(288 50 66)"/>
+    </g>
+    <circle cx="50" cy="66" r="3.5" fill="#F7D35C" stroke="none"/>
+    <path d="M36 82 H64" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M35 34 C35 30 37 28 41 28" fill="none" stroke="#BDE6F7" stroke-width="3" stroke-linecap="round"/>`,
 
-  'toilet cleaner': `<path d="M42 4 L58 4 L58 14 L42 14 Z" fill="#1E7A80"/>
-    <path d="M58 6 C70 6 80 10 86 18 L80 22 C76 16 68 13 58 12" fill="#1E7A80"/>
-    <path d="M40 14 L60 14 L62 30 C72 36 76 46 76 58 L76 98 C76 102 72 104 68 104 L32 104 C28 104 24 102 24 98 L24 58 C24 46 28 36 38 30 Z" fill="#3FA9D9"/>
-    <path d="M25.5 62 L74.5 62 L74.5 90 L25.5 90 Z" fill="#FFFFFF" stroke="none"/>
-    <path d="M38 70 L62 70 L58 80 C56 84 44 84 42 80 Z" fill="#E4EAF3" stroke-width="2"/>
-    <path d="M36 70 H64" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M46 84 L54 84 L54 88 L46 88 Z" fill="#E4EAF3" stroke-width="2"/>
-    <path d="M30 44 C30 38 34 36 38 36" fill="none" stroke="#BDE6F7" stroke-width="3" stroke-linecap="round"/>`,
+  'toilet cleaner': `<path d="M44 2 L56 2 L58 14 L42 14 Z" fill="#F7D35C"/>
+    <rect x="38" y="14" width="24" height="10" rx="2" fill="#F7D35C"/>
+    <path d="M40 24 L60 24 L62 32 C70 36 74 42 74 50 L74 100 C74 103 72 105 68 105 L32 105 C28 105 26 103 26 100 L26 50 C26 42 30 36 38 32 Z" fill="#2E9E5B"/>
+    <path d="M27.5 46 L72.5 46 L72.5 60 L27.5 60 Z" fill="#F7D35C" stroke="none"/>
+    <path d="M38 70 L62 70 L58 80 C56 84 44 84 42 80 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M36 70 H64 M46 84 V90 H54 V84" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="34" cy="82" r="3" fill="#F7D35C" stroke="none"/><circle cx="66" cy="76" r="2.5" fill="#E0322A" stroke="none"/>`,
 
   kariot: `<path d="M20 22 L30 12 L88 12 L78 22 Z" fill="#F7A9C0"/>
     <path d="M78 22 L88 12 L88 94 L78 104 Z" fill="#B83A5E"/>

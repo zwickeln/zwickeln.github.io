@@ -65,6 +65,8 @@ a.spot-card:active { transform: scale(.97) rotate(0deg); }
 .nfc-rows { list-style: none; margin: 0; padding: 0; }
 .nfc-rows li { display: flex; align-items: center; gap: 8px; min-height: 58px; border-bottom: 1px solid var(--line); }
 .nfc-rows .btn { white-space: nowrap; }
+.nfc-ok { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-left: 8px; border-radius: 50%; background: #2E9E5B; color: #fff; vertical-align: middle; }
+.nfc-ok svg { width: 15px; height: 15px; }
 .nfc-rows .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
 .nfc-name { flex: 1; font-family: var(--hand); font-size: 28px; font-weight: 700; }
 .btn.light.danger-text { color: var(--red); }

@@ -463,7 +463,7 @@ function viewSettingsNfc() {
     <ul class="nfc-rows">
       ${data.spots.map(s => `<li>
         <span class="dot" style="background:${noteColor(s).pin}"></span>
-        <span class="nfc-name">${esc(s.name)}</span>
+        <span class="nfc-name">${esc(s.name)}${s.sticker ? `<span class="nfc-ok" title="Sticker written" aria-label="sticker written">${CHECK}</span>` : ''}</span>
         ${canWriteNfc ? `<button class="btn small" data-write="${s.id}">Write</button>` : ''}
         <button class="btn small light" data-copy="${s.id}" aria-label="Copy link for ${esc(s.name)}">Copy</button>
       </li>`).join('')}
@@ -503,6 +503,8 @@ async function writeSticker(spot) {
       { signal: ctrl.signal, overwrite: true }
     );
     buzz();
+    spot.sticker = true; save();
+    btn.onclick = () => { close(); render(); };
     ov.querySelector('.sheet').classList.add('ok');
     ov.querySelector('.nfc-icon').textContent = '✅';
     msg.textContent = `Sticker ready! Tapping it now opens ${spot.name}.`;
